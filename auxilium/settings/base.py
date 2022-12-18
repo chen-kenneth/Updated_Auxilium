@@ -29,7 +29,7 @@ ALLOWED_HOSTS = eval(env('ALLOWED_HOSTS'))
 # Need to update database table: django_site manual from example.com to domain name, which match record ID=1
 SITE_ID = 1
 SITE_NAME = 'auxilium'
-SITE_URL = 'https://auxilium.com/' 
+SITE_URL = 'https://auxilium.ca/' 
 
 # Define Local Server MEDIA_ROOT for User-uploaded files like profile pics need to be served
 STATIC_URL = 'static/'                 # Local

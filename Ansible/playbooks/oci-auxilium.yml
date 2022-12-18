@@ -1,0 +1,26 @@
+# $ ansible-playbook -i inventries/oci playbooks/oci-auxilium.yml
+
+---
+- name: Ansible Tasks
+  hosts: auxilium
+  remote_user: debian
+  become: true
+  pre_tasks:
+    - name: Add variables
+      set_fact:
+        ansible_user: debian
+        database_filename: auxilium.db
+        debian_code_name: bullseye
+        django_environment: VirtualMachine
+        django_project_name: auxilium
+        domain_name: auxilium.ca
+        email: kennethchen2018@gmail.com
+        git_username: chen-kenneth
+        project_directory: Auxilium
+  roles:
+    # - common
+    # - nginx
+    - django
+    # - letsencrypt
+    # - cronjob
+  
