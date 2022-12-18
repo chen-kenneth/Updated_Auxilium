@@ -1,0 +1,97 @@
+[
+  {
+    "_id": "01abf26c-c918-422e-aba9-9336afb9f9b6",
+    "colId": "history",
+    "containerId": "",
+    "name": "http://localhost:8000/api/users",
+    "url": "http://localhost:8000/api/users",
+    "method": "GET",
+    "sortNum": 0,
+    "created": "2022-11-05T21:36:10.102Z",
+    "modified": "2022-11-05T21:37:10.316Z",
+    "headers": [
+      {
+        "name": "User-Agent",
+        "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36"
+      }
+    ],
+    "params": [],
+    "tests": []
+  },
+  {
+    "_id": "dc358047-c367-4130-b36f-0243d7bb516b",
+    "colId": "history",
+    "containerId": "",
+    "name": "http://localhost:8000/api/user/",
+    "url": "http://localhost:8000/api/user/",
+    "method": "GET",
+    "sortNum": 0,
+    "created": "2022-11-05T21:37:26.657Z",
+    "modified": "2022-11-05T21:55:30.405Z",
+    "headers": [
+      {
+        "name": "User-Agent",
+        "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36"
+      }
+    ],
+    "params": [],
+    "tests": []
+  },
+  {
+    "_id": "3428dfd6-87bd-4ad6-98ca-51ed1d0c0300",
+    "colId": "history",
+    "containerId": "",
+    "name": "http://localhost:8000/api/users/",
+    "url": "http://localhost:8000/api/users/",
+    "method": "GET",
+    "sortNum": 0,
+    "created": "2022-11-05T21:37:50.138Z",
+    "modified": "2022-11-05T22:02:19.573Z",
+    "headers": [
+      {
+        "name": "User-Agent",
+        "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36"
+      }
+    ],
+    "params": [],
+    "tests": []
+  },
+  {
+    "_id": "7e80464c-0e2a-4c16-88cc-dfd761c86718",
+    "colId": "history",
+    "containerId": "",
+    "name": "http://localhost:8000/api/groups/",
+    "url": "http://localhost:8000/api/groups/",
+    "method": "GET",
+    "sortNum": 0,
+    "created": "2022-11-05T21:37:57.031Z",
+    "modified": "2022-11-05T21:58:36.291Z",
+    "headers": [
+      {
+        "name": "User-Agent",
+        "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36"
+      }
+    ],
+    "params": [],
+    "tests": []
+  },
+  {
+    "_id": "a38269ba-de17-4125-86f1-39f0deb5436e",
+    "colId": "history",
+    "containerId": "",
+    "name": "http://localhost:8000/api/group/",
+    "url": "http://localhost:8000/api/group/",
+    "method": "GET",
+    "sortNum": 0,
+    "created": "2022-11-05T21:54:32.536Z",
+    "modified": "2022-11-05T21:54:35.292Z",
+    "headers": [
+      {
+        "name": "User-Agent",
+        "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36"
+      }
+    ],
+    "params": [],
+    "tests": []
+  }
+]

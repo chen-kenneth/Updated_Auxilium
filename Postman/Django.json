@@ -1,0 +1,69 @@
+{
+	"info": {
+		"_postman_id": "296b040f-7eb0-4b73-a13b-393434ec4126",
+		"name": "Django",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "login",
+			"id": "b96cc947-4fbe-482b-b86e-ae73c347858f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true,
+				"disableCookies": false
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "{{username}}",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "{{password}}",
+							"type": "text"
+						}
+					]
+				},
+				"url": "http://localhost:8000/api/auth/login/"
+			},
+			"response": []
+		},
+		{
+			"name": "logout",
+			"id": "76aca354-9feb-43b5-ad0b-95a50a0fac4b",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": "http://localhost:8000/api/auth/logout/"
+			},
+			"response": []
+		},
+		{
+			"name": "github",
+			"id": "9c16e5b0-b5b0-4389-a287-7ebb4a8e693f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "https://github.com"
+			},
+			"response": []
+		}
+	]
+}
