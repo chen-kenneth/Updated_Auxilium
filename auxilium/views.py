@@ -12,6 +12,9 @@ from .utils import SendEmail
 class HomePage(generic.TemplateView):
     template_name = 'home.html'
 
+class RegistrationPage(generic.TemplateView):
+    template_name = 'registration.html'
+
 class AboutPage(generic.TemplateView):
     template_name = 'about.html'
     http_method_names = ['get', 'post']

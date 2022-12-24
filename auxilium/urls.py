@@ -20,6 +20,7 @@ urlpatterns = [
 
 urlpatterns += i18n_patterns(
     path('', views.HomePage.as_view(), name='home'),
+    path('registration/', views.RegistrationPage.as_view(), name='registration'),
     path('about/', views.AboutPage.as_view(), name='about'),
 
 
