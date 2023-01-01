@@ -63,7 +63,7 @@
                     </button>
 
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav mx-2"> {% comment %} align center: mx-auto {% endcomment %}
+                        <ul class="navbar-nav mx-2">
                             {% block navbar_left %}{% endblock %}
                         </ul>
 
@@ -88,24 +88,6 @@
                             {% else %}
                                 <button type="button" class="btn btn-primary collapse-signin" onclick="location.href = '{% url 'account_login' %}';">{% trans "Sign in" %}</button>
                             {% endif %}
-
-                            <form action="{% url 'set_language' %}" method="POST" class="collapse-language mx-2">
-                                {% csrf_token %}
-                                <input name="next" type="hidden" value="{{ redirect_to }}">
-                                <select name="language" class="selectpicker border border-secondary rounded" data-width="fit" onchange="this.form.submit();">
-                                    {% get_current_language as LANGUAGE_CODE %}
-                                    {% get_available_languages as LANGUAGES %}
-                                    {% get_language_info_list for LANGUAGES as languages %}
-                                    {% for language in languages %}
-                                        <option value="{{ language.code }}" 
-                                            {% if language.code == LANGUAGE_CODE %} selected {% endif %} 
-                                            {% with 'site/img/flags/'|add:language.code|add:'.png' as image_lang %}
-                                                data-content="<span><img src=' {% static image_lang %}' style='margin-top: -2px;'> {{ language.name_local|capfirst }}</span>">
-                                            {% endwith %}
-                                        </option>
-                                    {% endfor %}
-                                </select>
-                            </form>
                         </ul>
                     </div>
                 </div>

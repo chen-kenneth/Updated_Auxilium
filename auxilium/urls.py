@@ -14,10 +14,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),          # Remove Django admin login for security reason
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
 
-    path('i18n/', include('django.conf.urls.i18n'))
-]
-
-urlpatterns += i18n_patterns(
     path('', views.HomePage.as_view(), name='home'),
     path('registration/', views.RegistrationPage.as_view(), name='registration'),
     path('about/', views.AboutPage.as_view(), name='about'),
@@ -25,8 +21,7 @@ urlpatterns += i18n_patterns(
 
     path('accounts/', include('allauth.urls')),
     path('accounts/profile/', include('profiles.urls', namespace='profiles')),
-
-)
+]
 
 # User-uploaded files like profile pics need to be served in development
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
