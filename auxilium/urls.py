@@ -12,7 +12,6 @@ sitemaps = {
 
 urlpatterns = [
     path('admin/', admin.site.urls),          # Remove Django admin login for security reason
-    path('api/', include('api.urls')),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
 
     path('i18n/', include('django.conf.urls.i18n'))
