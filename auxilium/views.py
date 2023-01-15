@@ -15,6 +15,9 @@ class HomePage(generic.TemplateView):
 class RegistrationPage(generic.TemplateView):
     template_name = 'registration.html'
 
+class LogHoursPage(generic.TemplateView):
+    template_name = 'log_hours.html'
+
 class AboutPage(generic.TemplateView):
     template_name = 'about.html'
     http_method_names = ['get', 'post']

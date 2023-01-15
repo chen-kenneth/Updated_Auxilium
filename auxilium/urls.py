@@ -16,6 +16,7 @@ urlpatterns = [
 
     path('', views.HomePage.as_view(), name='home'),
     path('registration/', views.RegistrationPage.as_view(), name='registration'),
+    path('loghours/', views.LogHoursPage.as_view(), name='loghours'),
     path('about/', views.AboutPage.as_view(), name='about'),
 
 
