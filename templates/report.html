@@ -19,6 +19,7 @@
 {% block twitter_meta_image %}{{ block.super }}{% endblock twitter_meta_image%}
 
 {% block extra_head_script %}
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 {% endblock extra_head_script %}
 
 {% block navbar_left %}
@@ -32,10 +33,93 @@
     <div class="container mt-5">
         <div class="row">
             <div class="col-12">
+                <div class="my-5" >
+                    <div id="members_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="my-5" >
+                    <div id="grade_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="my-5" >
+                    <div id="mentor_hour_chart"></div>
+                </div>
             </div>
         </div>
     </div>
 {% endblock content %}
 
 {% block scripts %}
+    <script type="text/javascript">
+        google.charts.load('current', {'packages':['corechart']});
+
+        google.charts.setOnLoadCallback(membersChart);
+        function membersChart() {
+            var data = new google.visualization.DataTable();
+            data.addColumn('string', 'Member');
+            data.addColumn('number', 'Number');
+            data.addRows([
+                ['Mentors', {{members}}[0]],
+                ['Mentees', {{members}}[1]],
+            ]);
+
+            var options = {
+                title: 'Mentors and Mentees',
+                {% comment %} width: 600, {% endcomment %}
+                legend: { position: 'none' },
+            }
+            var chart = new google.visualization.BarChart(document.getElementById('members_chart'));
+            chart.draw(data, options);
+        }
+
+        google.charts.setOnLoadCallback(gradeChart);
+        function gradeChart() {
+            var data = new google.visualization.DataTable();
+            data.addColumn('string', 'Grade');
+            data.addColumn('number', 'Number');
+            for (var i = 0; i < {{grades}}.length; i++) {
+                data.addRows([
+                    ['Grade' + (i+6).toString(), {{grades}}[i]],
+                ]);
+            }
+
+            var options = {
+                title: 'Mentors and Mentees',
+                {% comment %} width: 600, {% endcomment %}
+                legend: { position: 'none' },
+            }
+            var chart = new google.visualization.PieChart(document.getElementById('grade_chart'));
+            chart.draw(data, options);
+        }
+
+        google.charts.setOnLoadCallback(logChart);
+        function logChart() {
+            var data = new google.visualization.DataTable();
+            data.addColumn('string', 'Mentor Name');
+            data.addColumn('number', 'Number');
+            for (var i = 0; i < {{grades}}.length; i++) {
+                data.addRows([
+                    {% comment %} [{{hour_logs}}[0], {{hour_logs}}[i]], {% endcomment %}
+                ]);
+            }
+
+
+            var options = {
+                title: 'Mentors and Mentees',
+                {% comment %} width: 600, {% endcomment %}
+                legend: { position: 'none' },
+            }
+            var chart = new google.visualization.BarChart(document.getElementById('mentor_hour_chart'));
+            chart.draw(data, options);
+        }
+
+
+
+    </script>
 {% endblock scripts %}

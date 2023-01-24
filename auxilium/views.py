@@ -2,6 +2,7 @@ import sys
 import requests
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, redirect
 from django.http import HttpResponseRedirect
 from django.utils.translation import gettext as _
@@ -72,9 +73,46 @@ class AboutPage(generic.TemplateView):
             return redirect('home')
 
 
+# class PairingPage(LoginRequiredMixin, generic.TemplateView):
 class PairingPage(generic.TemplateView):
     template_name = 'pairing.html'
+    http_method_names = ['get']
+
+    def get(self, request, *args, **kwargs):
+        try:
+            user = request.user
+            pairing_list = [
+                ['Science', 'Mentor Ken', 'John Doe'],
+                ['Geography', 'Jordon John', 'Kendra Joe'],
+            ]
+            kwargs['pairing_list'] = pairing_list
+            return super(PairingPage, self).get(request, *args, **kwargs)
+        except:
+            messages.error(
+                request, f'Show edit profile error - {sys.exc_info()}')
+            return redirect('pairing')
 
 
 class ReportPage(generic.TemplateView):
     template_name = 'report.html'
+    http_method_names = ['get']
+
+    def get(self, request, *args, **kwargs):
+        try:
+            user = request.user
+            members = [32, 50]
+            # Grade 7, 8, 9, 10, 11, 12
+            grades = [32, 50, 20, 19, 26, 63]
+            hour_logs = [
+                ['Mentor Ken', 15],
+                ['Jordon John', 25]
+            ]
+
+            kwargs['members'] = members
+            kwargs['grades'] = grades
+            kwargs['hour_logs'] = hour_logs
+            return super(ReportPage, self).get(request, *args, **kwargs)
+        except:
+            messages.error(
+                request, f'Show edit profile error - {sys.exc_info()}')
+            return redirect('pairing')
