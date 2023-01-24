@@ -26,34 +26,49 @@
 {% endblock navbar_left%}
 
 {% block splash %}
-    <div class="corporate-jumbo" style="background-image: url('/static/site/img/auxilium/hands-up.png');">
-        <div class="text-center">
-            <div>
-                <img class="img-fluid" src="{% static 'site/img/auxilium/circle-title.png' %}" alt="Title"/>
-            </div>
-            
-        </div>
-
+    <div class="corporate-jumbo" style="background-image: url('/static/site/img/auxilium/mentorship.jpg');">
+        {% comment %} <div>
+            <img class="img-fluid" src="{% static 'site/img/auxilium/circle-title.png' %}" alt="Title"/>
+        </div> {% endcomment %}
     </div>
 {% endblock splash %}
 
 {% block content %}
     <div class="container">
-        <div class="row">
-            <div class="col-lg-4">
-                <h2>Mission Statement</h2>
-                <p>We are a city-wide platform aiming to support mental health and education in youth by promoting community involvement and leadership </p>
-                <p><a class="btn btn-primary" href="#" role="button">View details &raquo;</a></p>
+        <div class="row mt-3">
+            <div class="col-lg-8">
+                <div class="mt-3">
+                    <h2 class="fw-bolder">OUR MISSION STATEMENT</h2>
+                    <p class="fs-4">We are a city-wide platform aiming to support mental health and education in youth by promoting community involvement and leadership</p>
+                </div>
             </div>
             <div class="col-lg-4">
-                <h2>Mentorship Program</h2>
-                <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed odio dui. </p>
-                <p><a class="btn btn-primary" href="#" role="button">View details &raquo;</a></p>
+                <img class="img-fluid" width="80%" src="{% static 'site/img/auxilium/auxilium-logo.png' %}" alt="Title"/>
             </div>
-            <div class="col-lg-4">
-                <h2>Heading</h2>
-                <p>Donec sed odio dui. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Vestibulum id ligula porta felis euismod semper. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa.</p>
-                <p><a class="btn btn-primary" href="#" role="button">View details &raquo;</a></p>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row mt-3" style="background-color: #FFD800;">
+            <div class="col-12">
+                <div class="my-5 text-center">
+                    <h2 class="fw-bolder">OUR PROJECTS</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="row mt-3">
+            <div class="col-4">
+                <div class="my-5 text-center">
+                    <img class="img-fluid" src="{% static 'site/img/auxilium/mentorship.png' %}" alt="Title"/>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="my-5 text-center">
+                    <h2 class="fw-bolder">Mentorship Program</h2>
+                    <p class="fs-5">Our mentorship program offers students with highly capable mentors for academic support. Click below to learn more about the program</p>
+                </div>
             </div>
         </div>
     </div>

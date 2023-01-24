@@ -11,10 +11,14 @@ sitemaps = {
 }
 
 urlpatterns = [
-    path('admin/', admin.site.urls),          # Remove Django admin login for security reason
-    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
+    # Remove Django admin login for security reason
+    path('admin/', admin.site.urls),
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps},
+         name='django.contrib.sitemaps.views.sitemap'),
 
     path('', views.HomePage.as_view(), name='home'),
+    path('programs/', views.ProgramsPage.as_view(), name='programs'),
+    path('resources/', views.ResourcesPage.as_view(), name='resources'),
     path('registration/', views.RegistrationPage.as_view(), name='registration'),
     path('loghours/', views.LogHoursPage.as_view(), name='loghours'),
     path('about/', views.AboutPage.as_view(), name='about'),

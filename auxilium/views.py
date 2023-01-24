@@ -1,4 +1,5 @@
-import sys, requests
+import sys
+import requests
 from django.conf import settings
 from django.contrib import messages
 from django.shortcuts import render, redirect
@@ -9,14 +10,26 @@ from django.views import generic
 from . import forms
 from .utils import SendEmail
 
+
 class HomePage(generic.TemplateView):
     template_name = 'home.html'
+
+
+class ProgramsPage(generic.TemplateView):
+    template_name = 'programs.html'
+
+
+class ResourcesPage(generic.TemplateView):
+    template_name = 'resources.html'
+
 
 class RegistrationPage(generic.TemplateView):
     template_name = 'registration.html'
 
+
 class LogHoursPage(generic.TemplateView):
     template_name = 'log_hours.html'
+
 
 class AboutPage(generic.TemplateView):
     template_name = 'about.html'
@@ -38,17 +51,22 @@ class AboutPage(generic.TemplateView):
                 recaptcha_response = request.POST.get('g-recaptcha-response')
                 data = {'secret': settings.RECAPTCHA_PRIVATE_KEY,
                         'response': recaptcha_response}
-                r = requests.post('https://www.google.com/recaptcha/api/siteverify', data=data)
+                r = requests.post(
+                    'https://www.google.com/recaptcha/api/siteverify', data=data)
                 result = r.json()
-                # End reCAPTCHA validation  
+                # End reCAPTCHA validation
                 if result['success']:
-                    message = 'Email From: {}\n{}'.format(contact_form.cleaned_data['from_email'], contact_form.cleaned_data['message'])
-                    SendEmail(subject=contact_form.cleaned_data['subject'], message=message)
+                    message = 'Email From: {}\n{}'.format(
+                        contact_form.cleaned_data['from_email'], contact_form.cleaned_data['message'])
+                    SendEmail(
+                        subject=contact_form.cleaned_data['subject'], message=message)
                     messages.success(request, _('Email sent!'))
                 return HttpResponseRedirect('/about')
             else:
-                messages.error(request, _('There was a problem with the form. Please check the details.'))
+                messages.error(request, _(
+                    'There was a problem with the form. Please check the details.'))
                 return super(AboutPage, self).get(request, contact_form=contact_form)
         except:
-            messages.error(request, f'Post about contact error - {sys.exc_info()}')
+            messages.error(
+                request, f'Post about contact error - {sys.exc_info()}')
             return redirect('home')

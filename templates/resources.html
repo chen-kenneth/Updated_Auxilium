@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% load compress %}
+
+{% block head_title %}{{ block.super }} - {{ block.super }}{% endblock head_title %}
+
+{% block meta_url %}{{ block.super }}{% endblock meta_url %}
+{% block meta_title %}{{ block.super }}{% endblock meta_title %}
+{% block meta_description %}
+    auxilium description.
+{% endblock meta_description %}
+{% block meta_image %}{{ block.super }}{% endblock meta_image %}
+
+{% block twitter_meta_title %}{{ block.super }}{% endblock twitter_meta_title %}
+{% block twitter_meta_description %}
+    auxilium description.
+{% endblock twitter_meta_description %}
+{% block twitter_meta_image %}{{ block.super }}{% endblock twitter_meta_image%}
+
+{% block extra_head_script %}
+{% endblock extra_head_script %}
+
+{% block navbar_left %}
+    {% include "_navbar.html" with active_link="home" %}
+{% endblock navbar_left%}
+
+{% block splash %}
+{% endblock splash %}
+
+{% block content %}
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="my-5">
+                    <h4 class="fw-bolder">Mental Health Resources</h4>
+                    <h6 class="fw-bolder">Compiled by the Auxilium team</h6>
+                    <div>
+                        <ul>
+                            <li>
+                                <p>1-800 668-6868, <a href="http://www.kidshelpphone.ca/" target="_blank">http://www.kidshelpphone.ca</a> (Kids Help Phone)</p>
+                            </li>
+                            <li>
+                                <p>1-866-531-2600 (Mental Health Helpline)</p>
+                            </li>
+                            <li>
+                                <p>1-866-925-5454 (Good2Talk)</p>
+                            </li>
+                            <li>
+                                <p><a href="https://ontario.cmha.ca/documents/mental-health-resources-in-schools/" target="_blank">https://ontario.cmha.ca/documents/mental-health-resources-in-schools/</a>(resources for students)</p>
+                            </li>
+                            <li>
+                                <p><a href="https://mentalhealth.csmls.org/i-am-a-student/" target="_blank">https://mentalhealth.csmls.org/i-am-a-student/</a></p>
+                            </li>
+                            <li>
+                                <p><a href="https://smh-assist.ca/emhc/" target="_blank">https://smh-assist.ca/emhc/</a></p>
+                            </li>
+                            <li>
+                                <p><a href="https://www.ted.com/talks/sangu_delle_there_s_no_shame_in_taking_care_of_your_mental_health?referrer=playlist-the_struggle_of_mental_health" target="_blank">https://www.ted.com/talks/sangu_delle_there_s_no_shame_in_taking_care_of_your_mental_health?referrer=playlist-the_struggle_of_mental_health</a>(TEDTalk)</p>
+                            </li>
+                            <li>
+                                <p><a href="https://mentalhealthweek.ca/social-connection-is-the-cure/" target="_blank">https://mentalhealthweek.ca/social-connection-is-the-cure/</a>(Mental Health during COVID-19)</p>
+                            </li>
+                            <li>
+                                <p><a href="https://mentalhealthweek.ca/check-in-on-your-mental-health/" target="_blank">https://mentalhealthweek.ca/check-in-on-your-mental-health/</a>(Mental Health Checklist)</p>
+                            </li>
+                            <li>
+                                <p><a href="https://www.sciencedaily.com/releases/2020/08/200820132221.htm" target="_blank">ttps://www.sciencedaily.com/releases/2020/08/200820132221.htm</a>(Altruism in COVID-19)</p>
+                            </li>
+                            <li>
+                                <p><a href="https://hbr.org/2008/05/overcoming-imposter-syndrome#:~:text=Imposter%20syndrome%20can%20be%20defined,external%20proof%20of%20their%20competence." target="_blank">https://hbr.org/2008/05/overcoming-imposter-syndrome#:~:text=Imposter%20syndrome%20can%20be%20defined,external%20proof%20of%20their%20competence.</a>(Imposter Syndrome)</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="my-5">
+                    <h4 class="fw-bolder">Education Resources</h4>
+                    <h6 class="fw-bolder">Compiled by the Auxilium team</h6>
+                    <div ><p>Current News on Back-to-School Plans (Ontario):</p>
+                        <ul>
+                        <li>
+                        <p><a href="https://ocdsb.ca/cms/One.aspx?portalId=55478&amp;pageId=32823890" target="_blank">https://ocdsb.ca/cms/One.aspx?portalId=55478&amp;pageId=32823890</a> (OCDSB)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.ocsb.ca/back-to-school-plan-faq/" target="_blank">https://www.ocsb.ca/back-to-school-plan-faq/</a> (OCSB)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://guideretour.ecolecatholique.ca/fr/Questions--Reponses--Rentree-Scolaire_25" target="_blank">https://guideretour.ecolecatholique.ca/fr/Questions--Reponses--Rentree-Scolaire_25</a> (CECCE)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://cepeo.on.ca/retouralecole/" target="_blank">https://cepeo.on.ca/retouralecole/</a> (CEPEO)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.rcdsb.on.ca/en/News/index.aspx?feedId=b575361b-6de2-4916-be16-b63bc8cba948&amp;newsId=7c21191a-061c-41bc-b3dd-6348708d239f" target="_blank">https://www.rcdsb.on.ca/en/News/index.aspx?feedId=b575361b-6de2-4916-be16-b63bc8cba948&amp;newsId=7c21191a-061c-41bc-b3dd-6348708d239f</a> (RCDSB)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.ontario.ca/page/guide-reopening-ontarios-schools" target="_blank">https://www.ontario.ca/page/guide-reopening-ontarios-schools</a></p>
+                        </li>
+                        <li>
+                        <p><a href="https://torontosun.com/opinion/columnists/lecce-ontarios-back-to-school-plan-puts-safety-first" target="_blank">https://torontosun.com/opinion/columnists/lecce-ontarios-back-to-school-plan-puts-safety-first</a></p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.cbc.ca/news/canada/london/teachers-and-parents-concerned-about-ontario-s-back-to-school-plan-1.5678099" target="_blank">https://www.cbc.ca/news/canada/london/teachers-and-parents-concerned-about-ontario-s-back-to-school-plan-1.5678099</a> (Concern about plans)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.theglobeandmail.com/canada/article-back-to-school-canada-plans-by-province-latest-news-explainer/" target="_blank">https://www.theglobeandmail.com/canada/article-back-to-school-canada-plans-by-province-latest-news-explainer/</a></p>
+                        </li>
+                        </ul>
+                        
+                        <p>Resources for Learning:</p>
+                        <ul>
+                        <li>
+                        <p><a href="https://quento.ca/" target="_blank">https://quento.ca/</a> (notes and studying guide, made by students in Ottawa)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.topuniversities.com/student-info/health-and-support/exam-preparation-ten-study-tips" target="_blank">https://www.topuniversities.com/student-info/health-and-support/exam-preparation-ten-study-tips</a> (studying tips)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.princetonreview.com/college-advice/back-to-school-study-tips" target="_blank">https://www.princetonreview.com/college-advice/back-to-school-study-tips</a> (back to school tips)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.investopedia.com/" target="_blank">https://www.investopedia.com/</a> (Everything Business)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.ontariosciencecentre.ca/CurriculumResources/" target="_blank">https://www.ontariosciencecentre.ca/CurriculumResources/</a> (High School Science)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://ed.ted.com/lessons?direction=desc&amp;sort=featured-position&amp;user_by_click=student" target="_blank">https://ed.ted.com/lessons?direction=desc&amp;sort=featured-position&amp;user_by_click=student</a>&nbsp;</p>
+                        </li>
+                        </ul>
+                        
+                        <p>Productivity Tips:</p>
+                        <ul>
+                        <li>
+                        <p><a href="https://hive.com/blog/productivity-tips/" target="_blank">https://hive.com/blog/productivity-tips/</a></p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.themuse.com/advice/45-productivity-tips-for-extremely-busy-people" target="_blank">https://www.themuse.com/advice/45-productivity-tips-for-extremely-busy-people</a></p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.ted.com/talks/arianna_huffington_how_to_succeed_get_more_sleep" target="_blank">https://www.ted.com/talks/arianna_huffington_how_to_succeed_get_more_sleep</a> (TEDTalk)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator?referrer=playlist-talks_for_procrastinators" target="_blank">https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator?referrer=playlist-talks_for_procrastinators</a> (TEDTalk about Procrastination)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.ted.com/talks/ruth_chang_how_to_make_hard_choices?referrer=playlist-ted_s_how_to_guide_to_everyday" target="_blank">https://www.ted.com/talks/ruth_chang_how_to_make_hard_choices?referrer=playlist-ted_s_how_to_guide_to_everyday</a> (TEDTalk about making difficult choices)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.ted.com/talks/laura_vanderkam_how_to_gain_control_of_your_free_time?referrer=playlist-ted_s_how_to_guide_to_everyday" target="_blank">https://www.ted.com/talks/laura_vanderkam_how_to_gain_control_of_your_free_time?referrer=playlist-ted_s_how_to_guide_to_everyday</a> (TEDTalk about time management)</p>
+                        </li>
+                        </ul>
+                        
+                        <p>Passions:</p>
+                        <ul>
+                        <li>
+                        <p><a href="https://www.ted.com/talks/noeline_kirabo_2_questions_to_uncover_your_passion_and_turn_it_into_a_career?referrer=playlist-talks_to_help_you_find_your_pu" target="_blank">https://www.ted.com/talks/noeline_kirabo_2_questions_to_uncover_your_passion_and_turn_it_into_a_career?referrer=playlist-talks_to_help_you_find_your_pu</a> (TEDTalk about uncovering your career)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.ted.com/talks/amy_purdy_living_beyond_limits?referrer=playlist-talks_to_help_you_find_your_pu" target="_blank">https://www.ted.com/talks/amy_purdy_living_beyond_limits?referrer=playlist-talks_to_help_you_find_your_pu</a> (TEDTalk about drawing inspiration from setbacks)</p>
+                        </li>
+                        <li>
+                        <p><a href="https://www.ted.com/talks/david_brooks_should_you_live_for_your_resume_or_your_eulogy?referrer=playlist-talks_to_help_you_find_your_pu" target="_blank">https://www.ted.com/talks/david_brooks_should_you_live_for_your_resume_or_your_eulogy?referrer=playlist-talks_to_help_you_find_your_pu</a> (TEDTalk “Should you live for your resume…. or your eulogy)</p>
+                        </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}
+
+{% block scripts %}
+{% endblock scripts %}
