@@ -24,77 +24,89 @@
     {% include "_navbar.html" with active_link="about" %}
 {% endblock navbar_left%}
 
-<!-- Benefits of the Django application -->
 {% block content %}
-    <div class="container mt-3">
+    <div class="container mt-5">
         <div class="row">
-            <div id="sec1" class="text-page">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12 text-center" style="margin-top: 40px;">
-                            <h1>{% include "_brandname.html" %}</h1>
-                            <p class="lead">An Awesome Tagline Goes Here</p>
-                        </div>
-                    </div>
+            <div class="col-12">
+                <h1>About Us</h1>
+            </div>
+            <hr>
+        </div>
+        <div class="row">
+            <div class="col-4">
+                <div class="text-center">
+                    <img class="img-fluid" src="{% static 'site/img/auxilium/auxilium-logo.png' %}" width="80%" alt="Title"/>
                 </div>
             </div>
-            
-            <div id="sec2" class="text-page">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12 text-center">
-                            <h2>Meet The Team</h2>
-                            <p class="lead">The Wonderful People Behind the Site</p>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-4">
-                            <div class="text-center"><img class="img-circle centered" src="/static/site/img/profile/default_140x140.png" alt="profile pic"></div>
-                            <p class="heavy text-center">Cassidy Coder</p>
-                            <h2>Front-end developer</h2>
-                            <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed
-                                odio dui. </p>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="text-center"><img class="img-circle centered" src="/static/site/img/profile/default_140x140.png" alt="profile pic"></div>
-                            <p class="heavy text-center">Kenneth Chen</p>
-                            <h2>Developer</h2>
-                            <p>Kenneth Chen is a grade 11 IB student at Merivale High School. In his free time, he enjoys debate, robotics, and competitive programming.</p>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="text-center"><img class="img-circle centered" src="/static/site/img/profile/default_140x140.png" alt="profile pic"></div>
-                            <p class="heavy text-center">Kate Lamport</p>
-                            <h2>Front-end designer</h2>
-                            <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed
-                                odio dui. </p>
-                        </div>
-                    </div>
+            <div class="col-8">
+                <div class="mt-5">
+                    <h2 class="fw-bolder">AUXILIUM</h2>
+                    <p class="fs-5"><span class="fw-bolder">Aux-il-i-um</span>
+                        <span class="fw-bolder">\ ȯgˈzilēəm \</span>
+                        <br>
+                        Auxilium translated from Latin is assist and support, which is foundation of our organization.
+                    </p>
                 </div>
             </div>
         </div>
         <div class="row">
-            <div class="col-md-6">
-                <div class="mx-4">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2808.7742323391813!2d-75.7337432100887!3d45.252357958836825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4ccdfcb5d204a48f%3A0x75cf6183628db0de!2sMinto%20Recreation%20Complex%20-%20Barrhaven!5e0!3m2!1sen!2sca!4v1596039034115!5m2!1sen!2sca" width="100%" height="350" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
-                    <div style="padding-top: 30px;">
-                        <h6>
-                            3500 Cambrian Rd
-                            <br>
-                            Nepean, Ontario, Canada
-                            <br>
-                            K2J 0V1
-                        </h6>
+            <div class="col-4">
+                <div class="text-center mt-5">
+                    <h2 class="fw-bolder">OUR STORY</h2>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="mt-5">
+                    <p class="fs-5">Auxilium is a federally registered non-profit organization with a mission to support mental health and education in youth, by supporting community involvement and leadership. Our vision is to build a platform where youth can become community leaders, creating positive change in our society. We aim to empower youth by:
+                        <br>
+                        Providing <span class="fw-bold">volunteer</span> opportunities to give back to the community
+                        <br>
+                        Creating <span class="fw-bold">valuable connections</span> for students across Ottawa
+                        <br>
+                        Producing <span class="fw-bold">resources</span> for education and mental health
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-4">
+                <div class="text-center mt-5">
+                    <h2 class="fw-bolder">OUR CORE VALUES</h2>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="row">
+                    <div class="col-4">
+                        <h4>Community</h4>
+                        <p>Our non-profit organization has the sole purpose to give back to our community and society. Our community is important to us because they have been providing support and care for a long time. It's time we give back to our community! </p>
+                    </div>
+                    <div class="col-4">
+                        <h4>Volunteering</h4>
+                        <p>Volunteering is one of the many ways to give back to our loving community. It also provides students with opportunities and we, as an organization, believe that every student should be given the chance to take all different volunteering opportunities.</p>
+                    </div>
+                    <div class="col-4">
+                        <h4>Support</h4>
+                        <p>During hard and unprecedented times during the COVID-19 pandemic, many people in our community needs our support. People who are separated from their families, people who have no groceries, or even people who feel lonely all need our support program.</p>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="mx-4">
-                    <div class="text-center"><img src="{% static '/site/img/contact.jpg' %}" class="img-fluid" width="80%"></div>
-                    <h1 style="font-weight: bold; text-align: center;">Contact Us</h1>
-                    <form method="post">
-                        {% csrf_token %}
-                        {% crispy contact_form %}
-                    </form>
+        </div>
+        <div class="row mt-5">
+            <div class="col-4">
+                <div class="text-center mt-5">
+                    <h2 class="fw-bolder">OUR PILLARS</h2>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="row">
+                    <div class="col-6">
+                        <h4>Education</h4>
+                        <p>We focus on education and equity in learning. Our resources include links to the 2020-2021 annual school year, tips for productivity, and many more resources. Our goal is to inform the public of recent events as well as training students to create a better learning environment.</p>
+                    </div>
+                    <div class="col-6">
+                        <h4>Mental Health</h4>
+                        <p>Our focal point for mental health is to ensure everyone is living a lively life. We support our community with social events, interactive programs and accessible resources. Our goal is to bring awareness of our well-beings and to create an inclusive environment towards mental health.</p>
+                    </div>
                 </div>
             </div>
         </div>
