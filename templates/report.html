@@ -33,21 +33,26 @@
     <div class="container mt-5">
         <div class="row">
             <div class="col-12">
-                <div class="my-5" >
+                <h2 class="text-center mt-5">Members</h2>
+                <div class="mt-3 mb-5" >
                     <div id="members_chart"></div>
                 </div>
+                <hr>
             </div>
         </div>
         <div class="row">
             <div class="col-12">
-                <div class="my-5" >
-                    <div id="grade_chart"></div>
+                <h2 class="text-center mt-5">Grade Distribution</h2>
+                <div class="mt-3 mb-5" >
+                    <div id="grade_chart" style="width: 900px; height: 500px;" class="mx-auto"></div>
                 </div>
+                <hr>
             </div>
         </div>
         <div class="row">
             <div class="col-12">
-                <div class="my-5" >
+                <h2 class="text-center mt-5">Mentor Hours Report</h2>
+                <div class="mt-3 mb-5" >
                     <div id="mentor_hour_chart"></div>
                 </div>
             </div>
@@ -71,7 +76,6 @@
 
             var options = {
                 title: 'Mentors and Mentees',
-                {% comment %} width: 600, {% endcomment %}
                 legend: { position: 'none' },
             }
             var chart = new google.visualization.BarChart(document.getElementById('members_chart'));
@@ -85,14 +89,12 @@
             data.addColumn('number', 'Number');
             for (var i = 0; i < {{grades}}.length; i++) {
                 data.addRows([
-                    ['Grade' + (i+6).toString(), {{grades}}[i]],
+                    ['Grade' + (i+7).toString(), {{grades}}[i]],
                 ]);
             }
 
             var options = {
-                title: 'Mentors and Mentees',
-                {% comment %} width: 600, {% endcomment %}
-                legend: { position: 'none' },
+                title: 'Grades',
             }
             var chart = new google.visualization.PieChart(document.getElementById('grade_chart'));
             chart.draw(data, options);
@@ -103,23 +105,18 @@
             var data = new google.visualization.DataTable();
             data.addColumn('string', 'Mentor Name');
             data.addColumn('number', 'Number');
-            for (var i = 0; i < {{grades}}.length; i++) {
+            for (var i = 0; i < {{hour_logs|safe}}.length; i++) {
                 data.addRows([
-                    {% comment %} [{{hour_logs}}[0], {{hour_logs}}[i]], {% endcomment %}
+                    [{{hour_logs|safe}}[i]['Name'], {{hour_logs|safe}}[i]['hours']],
                 ]);
             }
 
-
             var options = {
-                title: 'Mentors and Mentees',
-                {% comment %} width: 600, {% endcomment %}
+                title: 'Menters Hours',
                 legend: { position: 'none' },
             }
             var chart = new google.visualization.BarChart(document.getElementById('mentor_hour_chart'));
             chart.draw(data, options);
         }
-
-
-
     </script>
 {% endblock scripts %}

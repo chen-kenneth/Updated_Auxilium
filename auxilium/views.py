@@ -1,4 +1,5 @@
 import sys
+import json
 import requests
 from django.conf import settings
 from django.contrib import messages
@@ -104,13 +105,13 @@ class ReportPage(generic.TemplateView):
             # Grade 7, 8, 9, 10, 11, 12
             grades = [32, 50, 20, 19, 26, 63]
             hour_logs = [
-                ['Mentor Ken', 15],
-                ['Jordon John', 25]
+                {'Name': 'Mentor Ken', 'hours': 15},
+                {'Name': 'Jordon John', 'hours': 25}
             ]
 
             kwargs['members'] = members
             kwargs['grades'] = grades
-            kwargs['hour_logs'] = hour_logs
+            kwargs['hour_logs'] = json.dumps(hour_logs)
             return super(ReportPage, self).get(request, *args, **kwargs)
         except:
             messages.error(
