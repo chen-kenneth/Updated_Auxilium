@@ -22,6 +22,8 @@ urlpatterns = [
     path('registration/', views.RegistrationPage.as_view(), name='registration'),
     path('loghours/', views.LogHoursPage.as_view(), name='loghours'),
     path('about/', views.AboutPage.as_view(), name='about'),
+    path('pairing/', views.PairingPage.as_view(), name='pairing'),
+    path('report/', views.ReportPage.as_view(), name='report'),
 
 
     path('accounts/', include('allauth.urls')),

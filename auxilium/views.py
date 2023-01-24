@@ -70,3 +70,11 @@ class AboutPage(generic.TemplateView):
             messages.error(
                 request, f'Post about contact error - {sys.exc_info()}')
             return redirect('home')
+
+
+class PairingPage(generic.TemplateView):
+    template_name = 'pairing.html'
+
+
+class ReportPage(generic.TemplateView):
+    template_name = 'report.html'

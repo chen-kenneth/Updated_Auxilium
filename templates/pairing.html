@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% load compress %}
+
+{% block head_title %}{{ block.super }} - {{ block.super }}{% endblock head_title %}
+
+{% block meta_url %}{{ block.super }}{% endblock meta_url %}
+{% block meta_title %}{{ block.super }}{% endblock meta_title %}
+{% block meta_description %}
+    auxilium description.
+{% endblock meta_description %}
+{% block meta_image %}{{ block.super }}{% endblock meta_image %}
+
+{% block twitter_meta_title %}{{ block.super }}{% endblock twitter_meta_title %}
+{% block twitter_meta_description %}
+    auxilium description.
+{% endblock twitter_meta_description %}
+{% block twitter_meta_image %}{{ block.super }}{% endblock twitter_meta_image%}
+
+{% block extra_head_script %}
+{% endblock extra_head_script %}
+
+{% block navbar_left %}
+    {% include "_navbar.html" with active_link="home" %}
+{% endblock navbar_left%}
+
+{% block splash %}
+{% endblock splash %}
+
+{% block content %}
+    <div class="container mt-5">
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2>Mentor and Mentee Pairing</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-striped">
+                    <thead>
+                      <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">First</th>
+                        <th scope="col">Last</th>
+                        <th scope="col">Handle</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">1</th>
+                        <td>Mark</td>
+                        <td>Otto</td>
+                        <td>@mdo</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">2</th>
+                        <td>Jacob</td>
+                        <td>Thornton</td>
+                        <td>@fat</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">3</th>
+                        <td colspan="2">Larry the Bird</td>
+                        <td>@twitter</td>
+                      </tr>
+                    </tbody>
+                  </table>
+            </div>
+        </div>
+    </div>
+{% endblock content %}
+
+{% block scripts %}
+{% endblock scripts %}

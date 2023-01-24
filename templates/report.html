@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% load compress %}
+
+{% block head_title %}{{ block.super }} - {{ block.super }}{% endblock head_title %}
+
+{% block meta_url %}{{ block.super }}{% endblock meta_url %}
+{% block meta_title %}{{ block.super }}{% endblock meta_title %}
+{% block meta_description %}
+    auxilium description.
+{% endblock meta_description %}
+{% block meta_image %}{{ block.super }}{% endblock meta_image %}
+
+{% block twitter_meta_title %}{{ block.super }}{% endblock twitter_meta_title %}
+{% block twitter_meta_description %}
+    auxilium description.
+{% endblock twitter_meta_description %}
+{% block twitter_meta_image %}{{ block.super }}{% endblock twitter_meta_image%}
+
+{% block extra_head_script %}
+{% endblock extra_head_script %}
+
+{% block navbar_left %}
+    {% include "_navbar.html" with active_link="home" %}
+{% endblock navbar_left%}
+
+{% block splash %}
+{% endblock splash %}
+
+{% block content %}
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+            </div>
+        </div>
+    </div>
+{% endblock content %}
+
+{% block scripts %}
+{% endblock scripts %}
