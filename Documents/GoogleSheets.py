@@ -1,10 +1,16 @@
+import os
+import ssl
 import pandas as pd
+
+if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
+        getattr(ssl, '_create_unverified_context', None)):
+    ssl._create_default_https_context = ssl._create_unverified_context
 
 # Auxilium Registration Form (Responses)
 SHEET_ID = '1p5qV0pt5a77Y7TpkCjoQHxDJlFlZjNL-fTr1shNaQ64'
 SHEET_NAME = 'Form%20Responses%201'
 url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={SHEET_NAME}'
-df = pd.read_csv(url, storage_options={'verify': False})
+df = pd.read_csv(url)
 
 # Header
 print(df.columns.values.tolist())
