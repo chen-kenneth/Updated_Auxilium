@@ -1,6 +1,6 @@
 import sys
 import requests
-import pandas
+import pandas as pd
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
