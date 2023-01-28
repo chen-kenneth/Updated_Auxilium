@@ -9,6 +9,7 @@ df = pd.read_csv(url)
 # Header
 print(df.columns.values.tolist())
 
+pairing_list = []
 # Iterate rows
 for index, row in df.iterrows():
     print(index, row['Email Address'], row['Full Name'])
@@ -23,6 +24,13 @@ for index, row in df.iterrows():
 # # Header
 # print(df.columns.values.tolist())
 
+# members = [32, 50]
+# # Grade 7, 8, 9, 10, 11, 12
+# grades = [32, 50, 20, 19, 26, 63]
+# hour_logs = [
+#     {'Name': 'Mentor Ken', 'hours': 15},
+#     {'Name': 'Jordon John', 'hours': 25}
+# ]
 # # Iterate rows
 # for index, row in df.iterrows():
 #     print(index, row['Email Address'], row['What is your full name?'])
