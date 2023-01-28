@@ -5,5 +5,10 @@
 <li class="nav-item"><a {% if active_link == "registration" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'registration' %}">Registration</a></li>
 <li class="nav-item"><a {% if active_link == "loghours" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'loghours' %}">Log Hours</a></li>
 <li class="nav-item"><a {% if active_link == "about" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'about' %}">About</a></li>
-<li class="nav-item"><a {% if active_link == "pairing" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'pairing' %}">Pairing</a></li>
-<li class="nav-item"><a {% if active_link == "report" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'report' %}">Report</a></li>
+
+{% if user.is_authenticated %}
+    {% if user.is_superuser %}
+        <li class="nav-item"><a {% if active_link == "pairing" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'pairing' %}">Pairing</a></li>
+        <li class="nav-item"><a {% if active_link == "report" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'report' %}">Report</a></li>
+    {% endif %}
+{% endif %}

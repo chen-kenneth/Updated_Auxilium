@@ -86,7 +86,7 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
 
             pairing_list = [
                 ['Science', 'Mentor Ken', 'John Doe'],
-                ['Geography', 'Jordon John', 'Kendra Joe'],
+                ['Geography', 'Jordon John', 'Kendra Joe']
             ]
             kwargs['pairing_list'] = pairing_list
             return super(PairingPage, self).get(request, *args, **kwargs)

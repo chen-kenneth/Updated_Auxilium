@@ -4,7 +4,7 @@ import pandas as pd
 SHEET_ID = '1p5qV0pt5a77Y7TpkCjoQHxDJlFlZjNL-fTr1shNaQ64'
 SHEET_NAME = 'Form%20Responses%201'
 url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={SHEET_NAME}'
-df = pd.read_csv(url)
+df = pd.read_csv(url, storage_options={'verify': False})
 
 # Header
 print(df.columns.values.tolist())
