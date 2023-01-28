@@ -96,9 +96,9 @@
             var data = new google.visualization.DataTable();
             data.addColumn('string', 'Grade');
             data.addColumn('number', 'Number');
-            for (var i = 0; i < {{grades}}.length; i++) {
+            for (var i = 0; i < {{mentor_grades}}.length; i++) {
                 data.addRows([
-                    ['Grade' + (i+7).toString(), {{grades}}[i]],
+                    ['Grade' + (i+7).toString(), {{mentor_grades}}[i]],
                 ]);
             }
 
@@ -114,9 +114,9 @@
             var data = new google.visualization.DataTable();
             data.addColumn('string', 'Grade');
             data.addColumn('number', 'Number');
-            for (var i = 0; i < {{grades}}.length; i++) {
+            for (var i = 0; i < {{mentee_grades}}.length; i++) {
                 data.addRows([
-                    ['Grade' + (i+7).toString(), {{grades}}[i]],
+                    ['Grade' + (i+7).toString(), {{mentee_grades}}[i]],
                 ]);
             }
 
