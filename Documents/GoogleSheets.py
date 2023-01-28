@@ -15,14 +15,14 @@ for index, row in df.iterrows():
 
 
 # Auxilium Mentor Log Form (Responses)
-SHEET_ID = '1bSgXuY5LTnIRVculTn6yAEhloYE-WGMjA2gzNTYyVfk'
-SHEET_NAME = 'Form%20Responses%201'
-url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={SHEET_NAME}'
-df = pd.read_csv(url)
+# SHEET_ID = '1bSgXuY5LTnIRVculTn6yAEhloYE-WGMjA2gzNTYyVfk'
+# SHEET_NAME = 'Form%20Responses%201'
+# url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={SHEET_NAME}'
+# df = pd.read_csv(url)
 
-# Header
-print(df.columns.values.tolist())
+# # Header
+# print(df.columns.values.tolist())
 
-# Iterate rows
-for index, row in df.iterrows():
-    print(index, row['Email Address'], row['What is your full name?'])
+# # Iterate rows
+# for index, row in df.iterrows():
+#     print(index, row['Email Address'], row['What is your full name?'])

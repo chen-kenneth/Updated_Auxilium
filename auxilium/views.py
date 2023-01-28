@@ -81,6 +81,8 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
     def get(self, request, *args, **kwargs):
         try:
             user = request.user
+            # your code
+
             pairing_list = [
                 ['Science', 'Mentor Ken', 'John Doe'],
                 ['Geography', 'Jordon John', 'Kendra Joe'],
