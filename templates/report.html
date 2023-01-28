@@ -104,6 +104,8 @@
 
             var options = {
                 title: 'Grades',
+                is3D: true,
+                isStacked: 'percent'
             }
             var chart = new google.visualization.PieChart(document.getElementById('mentor_grade_chart'));
             chart.draw(data, options);
@@ -122,6 +124,8 @@
 
             var options = {
                 title: 'Grades',
+                is3D: true,
+                isStacked: 'percent'
             }
             var chart = new google.visualization.PieChart(document.getElementById('mentee_grade_chart'));
             chart.draw(data, options);
