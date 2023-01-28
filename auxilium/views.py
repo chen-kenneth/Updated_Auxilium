@@ -171,6 +171,7 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
             # Grade 7, 8, 9, 10, 11, 12
             mentor_grades = [32, 50, 20, 19]
             mentee_grades = [12, 80, 30, 19]
+
             # Auxilium Mentor Log Form (Responses)
             SHEET_ID = '1bSgXuY5LTnIRVculTn6yAEhloYE-WGMjA2gzNTYyVfk'
             SHEET_NAME = 'Form%20Responses%201'
@@ -178,15 +179,16 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
             df = pd.read_csv(url)
 
             # Header
-            #print(df.columns.values.tolist())
+            # print(df.columns.values.tolist())
             raw_logs = []
             for index, row in df.iterrows():
-                raw_logs.append([row["Email Address"], row["What is your full name?"], row["How much time did you spend mentoring in total this week? Can include work on the side relating to Auxilium (including prep time, making lesson plans, communication, etc.)"]])
-
+                raw_logs.append([row["Email Address"], row["What is your full name?"],
+                                row["How much time did you spend mentoring in total this week? Can include work on the side relating to Auxilium (including prep time, making lesson plans, communication, etc.)"]])
 
             members = [32, 50]
             mentor_grades = [32, 50, 20, 19]
             mentee_grades = [12, 80, 30, 19]
+
             def calculateHours(time):
                 """
                 Calculates the time that was added in a given log
@@ -219,14 +221,13 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                 else:
                     return float(hours+1)
 
-
             processed_logs = {}
             existing_mentors = []
             hour_logs = []
 
             for entry in raw_logs:
                 email, name, time = entry[0], entry[1], entry[2]
-                #Checks exclusively name for duplicates --> if there is name duplicate check for [email, name] in existing_mentors
+                # Checks exclusively name for duplicates --> if there is name duplicate check for [email, name] in existing_mentors
                 if name in existing_mentors:
                     processed_logs[name] += calculateHours(time)
                 else:

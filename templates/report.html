@@ -134,7 +134,7 @@
             data.addColumn('number', 'Number');
             for (var i = 0; i < {{hour_logs|safe}}.length; i++) {
                 data.addRows([
-                    [{{hour_logs|safe}}[i]['Name'], {{hour_logs|safe}}[i]['hours']],
+                    [{{hour_logs|safe}}[i][0], {{hour_logs|safe}}[i][1]],
                 ]);
             }
 

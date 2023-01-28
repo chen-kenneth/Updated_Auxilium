@@ -13,15 +13,18 @@ url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sh
 df = pd.read_csv(url)
 
 # Header
-#print(df.columns.values.tolist())
+# print(df.columns.values.tolist())
 raw_logs = []
 for index, row in df.iterrows():
-    raw_logs.append([row["Email Address"], row["What is your full name?"], row["How much time did you spend mentoring in total this week? Can include work on the side relating to Auxilium (including prep time, making lesson plans, communication, etc.)"]])
+    raw_logs.append([row["Email Address"], row["What is your full name?"],
+                    row["How much time did you spend mentoring in total this week? Can include work on the side relating to Auxilium (including prep time, making lesson plans, communication, etc.)"]])
 
 
 members = [32, 50]
 mentor_grades = [32, 50, 20, 19]
 mentee_grades = [12, 80, 30, 19]
+
+
 def calculateHours(time):
     """
     Calculates the time that was added in a given log
@@ -35,6 +38,7 @@ def calculateHours(time):
         hours += minutes // 60
         minutes = minutes % 60
     return roundToNearest(hours, minutes)
+
 
 def roundToNearest(hours, minutes):
     """
@@ -61,7 +65,7 @@ hour_logs = []
 
 for entry in raw_logs:
     email, name, time = entry[0], entry[1], entry[2]
-    #Checks exclusively name for duplicates --> if there is name duplicate check for [email, name] in existing_mentors
+    # Checks exclusively name for duplicates --> if there is name duplicate check for [email, name] in existing_mentors
     if name in existing_mentors:
         processed_logs[name] += calculateHours(time)
     else:
@@ -71,10 +75,15 @@ for entry in raw_logs:
 for i in processed_logs:
     hour_logs.append([i, processed_logs[i]])
 # hour_logs = [
-#     {'Name': 'Mentor Ken', 'hours': 15},
-#     {'Name': 'Jordon John', 'hours': 25}
+#     ['Mentor Ken', 15],
+#     ['Jordon John', 25]
 # ]
 # Iterate rows
 # for index, row in df.iterrows():
 #     #print(index, row['Email Address'], row['What is your full name?'])
 #     print(row['What is your full name?'])
+
+print(members)
+print(mentor_grades)
+print(mentee_grades)
+print(hour_logs)
