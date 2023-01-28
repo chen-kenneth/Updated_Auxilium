@@ -73,8 +73,8 @@ class AboutPage(generic.TemplateView):
             return redirect('home')
 
 
-# class PairingPage(LoginRequiredMixin, generic.TemplateView):
-class PairingPage(generic.TemplateView):
+# class PairingPage(generic.TemplateView):
+class PairingPage(LoginRequiredMixin, generic.TemplateView):
     template_name = 'pairing.html'
     http_method_names = ['get']
 
@@ -93,7 +93,8 @@ class PairingPage(generic.TemplateView):
             return redirect('pairing')
 
 
-class ReportPage(generic.TemplateView):
+# class ReportPage(generic.TemplateView):
+class ReportPage(LoginRequiredMixin, generic.TemplateView):
     template_name = 'report.html'
     http_method_names = ['get']
 
