@@ -42,9 +42,18 @@
         </div>
         <div class="row">
             <div class="col-12">
-                <h2 class="text-center mt-5">Grade Distribution</h2>
+                <h2 class="text-center mt-5">Mentor Grade Distribution</h2>
                 <div class="mt-3 mb-5" >
-                    <div id="grade_chart" style="width: 900px; height: 500px;" class="mx-auto"></div>
+                    <div id="mentor_grade_chart" style="width: 900px; height: 500px;" class="mx-auto"></div>
+                </div>
+                <hr>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <h2 class="text-center mt-5">Mentee Grade Distribution</h2>
+                <div class="mt-3 mb-5" >
+                    <div id="mentee_grade_chart" style="width: 900px; height: 500px;" class="mx-auto"></div>
                 </div>
                 <hr>
             </div>
@@ -82,8 +91,8 @@
             chart.draw(data, options);
         }
 
-        google.charts.setOnLoadCallback(gradeChart);
-        function gradeChart() {
+        google.charts.setOnLoadCallback(mentorMradeChart);
+        function mentorMradeChart() {
             var data = new google.visualization.DataTable();
             data.addColumn('string', 'Grade');
             data.addColumn('number', 'Number');
@@ -96,7 +105,25 @@
             var options = {
                 title: 'Grades',
             }
-            var chart = new google.visualization.PieChart(document.getElementById('grade_chart'));
+            var chart = new google.visualization.PieChart(document.getElementById('mentor_grade_chart'));
+            chart.draw(data, options);
+        }
+
+        google.charts.setOnLoadCallback(menteeMradeChart);
+        function menteeMradeChart() {
+            var data = new google.visualization.DataTable();
+            data.addColumn('string', 'Grade');
+            data.addColumn('number', 'Number');
+            for (var i = 0; i < {{grades}}.length; i++) {
+                data.addRows([
+                    ['Grade' + (i+7).toString(), {{grades}}[i]],
+                ]);
+            }
+
+            var options = {
+                title: 'Grades',
+            }
+            var chart = new google.visualization.PieChart(document.getElementById('mentee_grade_chart'));
             chart.draw(data, options);
         }
 
