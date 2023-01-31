@@ -71,5 +71,4 @@ for mentee_name in sorted_mentees:
 
 # print the pairs
 for mentee, matched_mentors in pairs.items():
-    pairing_list.append([matched_mentors[1], mentee, matched_mentors[0]])
-print(pairing_list)
+    pairing_list.append([matched_mentors[1], matched_mentors[0], mentee])

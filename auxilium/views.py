@@ -145,7 +145,7 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
 
             # print the pairs
             for mentee, matched_mentors in pairs.items():
-                pairing_list.append([matched_mentors[1], mentee, matched_mentors[0]])
+                pairing_list.append([matched_mentors[1], matched_mentors[0], mentee])
 
             # pairing_list = [
             #     ['Science', 'Mentor Ken', 'John Doe'],
