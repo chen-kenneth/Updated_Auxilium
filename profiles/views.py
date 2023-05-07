@@ -13,13 +13,13 @@ from django.views import generic
 from . import forms
 from . import models
 
-class ShowProfile(LoginRequiredMixin, generic.TemplateView):
+class ShowProfile(LoginRequiredMixin, generic.TemplateView): 
     template_name = 'profiles/show_profile.html'
     http_method_names = ['get']
 
     def get(self, request, *args, **kwargs):
         try:
-            slug = kwargs.get('slug')
+            slug = kwargs.get('slug') #slug refers to short label or identifier
             if slug:
                 profile = get_object_or_404(models.Profile, slug=slug)
                 user = profile.user
@@ -36,7 +36,7 @@ class ShowProfile(LoginRequiredMixin, generic.TemplateView):
             return redirect('home')
 
 
-class EditProfile(LoginRequiredMixin, generic.TemplateView):
+class EditProfile(LoginRequiredMixin, generic.TemplateView): #Allows logged-in users to edit their profile
     template_name = 'profiles/edit_profile.html'
     http_method_names = ['get', 'post']
 
@@ -70,7 +70,6 @@ class EditProfile(LoginRequiredMixin, generic.TemplateView):
                 profile_form = forms.ProfileForm(instance=user.profile)
                 return super(EditProfile, self).get(request, user_form=user_form, profile_form=profile_form)
             
-            # Both forms are fine. Time to save!
             user_form.save()
             profile = profile_form.save(commit=False)
 

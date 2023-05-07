@@ -103,60 +103,216 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                 if row['Are you applying to be a mentor or mentee?'] == "Mentee":
                     mentees.append([row['Full Name'], row['Mentee Grade'], row["Which subject would be your FIRST choice to study?"], row["Which subject would be your SECOND choice to study?"]])
 
-            # Not considering each mentor having multiple mentees and vice versa
-            pairs = {}
-            unpaired_mentors = mentors.copy()
-            unpaired_mentees = mentees.copy()
+            print(mentors, mentees)                       
+            class Mentor:
+                def __init__(self, name, email, school, grade, subj1, subj2, num_mentees):
+                    self.name = name
+                    self.email = email
+                    self.school = school
+                    self.grade = grade
+                    self.subj1 = subj1
+                    self.subj2 = subj2
+                    self.num_mentees = num_mentees
 
-            # Create a dictionary with mentee name as key and a list of possible mentors as values
-            possible_pairs = {}
+                # @staticmethod
+                # def __str__(self):
+                #     return "Mentor" + self.name + self.grade + self.subj1 + self.subj2
+
+                def subjChecker(self, mentee):
+                    #Temporarily keep structure so can easily change method to give point values in future to optimize
+                    if self.subj1 == mentee.subj1:
+                        return True
+                    elif self.subj1 == mentee.subj2:
+                        return True
+                    elif self.subj2 == mentee.subj1:
+                        return True
+                    elif self.subj2 == self.subj2:
+                        return True
+
+                def findPairingSubj(self, mentee):
+                    if self.subj1 == mentee.subj1:
+                        return self.subj1
+                    elif self.subj1 == mentee.subj2:
+                        return self.subj1
+                    elif self.subj2 == mentee.subj1:
+                        return self.subj2
+                    elif self.subj2 == self.subj2:
+                        return self.subj2  
+            
+                def checkPossibleMentee(self, mentee):
+                    return self.grade - mentee.grade >= 2 and Mentor.subjChecker(self, mentee)
+                
+                def findPossibleMentees(self, lst_mentees):
+                    """
+                    Finds all possible mentees for a given mentor
+                    Args:
+                    lst_mentees: a list of all mentees
+                    Returns:
+                    possible_mentees: A 2D list --> [mentee, pairingSubj]
+                    """
+                    for mentee in lst_mentees:
+                        possible_mentees = []
+                        isPossible = Mentor.checkPossibleMentee(self, mentee)
+                        if isPossible:
+                            possible_mentees.append([mentee, Mentor.findPairingSubj(self, mentee)])
+                    return possible_mentees
+
+                def setPossibleMenteesAttr(self, possible_mentees):
+                    """
+                    Void function that assigns a new attribute (.possible_mentees) to a mentor object
+                    Args:
+                    possible_mentees (list): A list of possible mentees (mentee objects) for a mentor
+                    """
+                    setattr(self, "possible_mentees", possible_mentees)
+
+                def sortPossibleMentees(self, possible_mentees):
+                    """
+                    Function that sorts a list of potential mentees for a mentor
+                    Args:
+                    possible_mentees: A list of possible mentees for a mentor
+                    Returns:
+                    sorted_possible_mentees: A sorted list of possible mentees for a mentor (sorted according to most niche as well as most prioritized)
+                    """
+                    return sorted(possible_mentees, key=lambda x: len(x[0].possible_mentors))
+                        
+                
+            class Mentee:
+                def __init__(self, name, grade, subj1, subj2):
+                    self.name = name
+                    self.grade = grade
+                    self.subj1 = subj1
+                    self.subj2 = subj2
+
+                # @staticmethod
+                # def __str__(self):
+                #     return "Mentee" + self.name + self.grade + self.subj1 + self.subj2
+
+                def subjChecker(self, mentor):
+                    if mentor.subj1 == self.subj1:
+                        return True
+                    elif mentor.subj1 == self.subj2:
+                        return True
+                    elif mentor.subj2 == self.subj1:
+                        return True
+                    elif mentor.subj2 == self.subj2:
+                        return True
+
+                def findPairingSubj(self, mentor):
+                    if mentor.subj1 == self.subj1:
+                        return mentor.subj1
+                    elif mentor.subj1 == self.subj2:
+                        return mentor.subj1
+                    elif mentor.subj2 == self.subj1:
+                        return mentor.subj2
+                    elif mentor.subj2 == self.subj2:
+                        return mentor.subj2  
+
+                def checkPossibleMentor(self, mentor):
+                    return mentor.grade - self.grade >= 2 and Mentee.subjChecker(self, mentor)
+
+                def findPossibleMentors(self, lst_mentors):
+                    """
+                    Finds all possible mentors for a given mentee
+                    Args:
+                    lst_mentors: a list of all mentors
+                    Returns:
+                    possible_mentors: A 2D list --> [mentor, pairingSubj]
+                    """
+                    for mentor in lst_mentors:
+                        possible_mentors = []
+                        isPossible = Mentee.checkPossibleMentor(self, mentor)
+                        if isPossible:
+                            possible_mentors.append([mentor, Mentee.findPairingSubj(self, mentor)])
+                    return possible_mentors
+
+                def setPossibleMentorsAttr(self, possible_mentors):
+                    """
+                    Void function that assigns a new attribute (.possible_mentors) to a mentee object
+                    Args:
+                    possible_mentors (list): A list of possible mentors (mentor objects) for a mentee
+                    """
+                    setattr(self, "possible_mentors", possible_mentors)
+
+                def sortPossibleMentors(self, possible_mentors):
+                    """
+                    Function that sorts a list of potential mentors for a mentee
+                    Args:
+                    possible_mentors: A list of possible mentors for a mentee
+                    Returns:
+                    sorted_possible_mentors: A sorted list of possible mentors for a mentee (sorted according to least niche)
+                    """
+                    return sorted(possible_mentors, key=lambda x: len(x[0].possible_mentees))
+
+            def pair_mentors_and_mentees(mentors, mentees):
+                pairs = []
+                
+                for mentor in mentors:
+                    possible_mentees = mentor.findPossibleMentees(mentees)
+                    
+                    if len(possible_mentees) == 0:
+                        continue
+                        
+                    possible_mentees.sort(key=lambda x: mentor.subjChecker(x[0]), reverse=True)
+                    possible_mentees.sort(key=lambda x: mentor.grade - x[0].grade, reverse=True)
+                    
+                    for mentee in possible_mentees:
+                        if mentee[0].num_mentors == 0:
+                            pair = [mentor, mentee[0], mentee[1]]
+                            pairs.append(pair)
+                            mentor.num_mentees += 1
+                            mentee[0].num_mentors += 1
+                            break
+                
+                return pairs
+
+            #Process data
+            mentors_list = []
+            mentees_list = []
+
+            for mentor in mentors:
+                mentors_list.append(Mentor(mentor[0], "email", "school", mentor[1], mentor[2], mentor[3], "1"))
+
             for mentee in mentees:
-                name, grade, preferred_subject1, preferred_subject2 = mentee
-                grade = int(grade.split()[1])
+                mentees_list.append(Mentee(mentee[0], mentee[1], mentee[2], mentee[3]))
+
+            for mentor in mentors_list:
+                possible_mentees = []
+                for mentee in mentees_list:
+                    isPossible = mentee.checkPossibleMentor(mentor)
+                    if isPossible:
+                        possible_mentees.append([mentee, mentee.findPairingSubj(mentor)])
+                mentor.setPossibleMenteesAttr(possible_mentees)
+
+            for mentee in mentees_list:
                 possible_mentors = []
-                for mentor in mentors:
-                    m_name, m_grade, m_subject1, m_subject2 = mentor
-                    m_grade = int(m_grade.split()[1])
-                    if m_grade - grade >= 2:
-                        if preferred_subject1 == m_subject1:
-                            possible_mentors.append([m_name, m_subject1])
-                        elif preferred_subject1 == m_subject2:
-                            possible_mentors.append([m_name, m_subject2])
-                        elif preferred_subject2 == m_subject1:
-                            possible_mentors.append([m_name, m_subject1])
-                        elif preferred_subject2 == m_subject2:
-                            possible_mentors.append([m_name, m_subject2])
-                possible_pairs[name] = possible_mentors
+                for mentor in mentors_list:
+                    isPossible = mentee.checkPossibleMentor(mentor)
+                    if isPossible:
+                        possible_mentors.append([mentor, mentee.findPairingSubj(mentor)])
+                mentee.setPossibleMentorsAttr(possible_mentors)
 
-            # Sort mentees by the number of possible mentors they have
-            sorted_mentees = sorted(possible_pairs, key=lambda x: len(possible_pairs[x]))
+            for mentor in mentors_list:
+                setattr(mentor, "possible_mentees", mentor.sortPossibleMentees(mentor.possible_mentees))
 
-            # Pair mentees with the fewest number of possible mentors first
-            for mentee_name in sorted_mentees:
-                possible_mentors = possible_pairs[mentee_name]
-                for mentor in mentors:
-                    if [mentor[0], mentor[2]] in possible_mentors:
-                        pairs[mentee_name] = [mentor[0], mentor[2]]
-                    elif [mentor[0], mentor[3]] in possible_mentors:
-                        pairs[mentee_name] = [mentor[0], mentor[3]]
-                    mentors.remove(mentor)
-                    unpaired_mentees.remove(next(mentee for mentee in mentees if mentee[0] == mentee_name))
-                    break
+            for mentee in mentees_list:
+                setattr(mentee, "possible_mentors", mentee.sortPossibleMentors(mentee.possible_mentors))
 
-            # print the pairs
-            for mentee, matched_mentors in pairs.items():
-                pairing_list.append([matched_mentors[1], matched_mentors[0], mentee])
+            pairing_list = []
 
-            # pairing_list = [
-            #     ['Science', 'Mentor Ken', 'John Doe'],
-            #     ['Geography', 'Jordon John', 'Kendra Joe']
-            # ]
+            for mentor in mentors_list:
+                if len(mentor.possible_mentees) != 0:
+                    #[mentor name, mentee name, subject]
+                    pairing_list.append(mentor.name, mentor.possible_mentees[0][0].name, mentor.possible_mentees[0][1])
+
             kwargs['pairing_list'] = pairing_list
             return super(PairingPage, self).get(request, *args, **kwargs)
         except:
             messages.error(
                 request, f'Show edit profile error - {sys.exc_info()}')
             return redirect('pairing')
+            
+            
+
 
 
 # class ReportPage(generic.TemplateView):
@@ -167,10 +323,39 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
     def get(self, request, *args, **kwargs):
         try:
             user = request.user
-            members = [32, 50]
-            # Grade 7, 8, 9, 10, 11, 12
-            mentor_grades = [32, 50, 20, 19]
-            mentee_grades = [12, 80, 30, 19]
+            #Auxilium Registration Form (Responses)
+            SHEET_ID = '1lW2umi03rYrF_lIBN0QtQcYVJwd5STlpZWDxqRkyI70'
+            SHEET_NAME = 'Form%20Responses%201'
+            url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={SHEET_NAME}'
+            df = pd.read_csv(url)
+
+            members = [0,0]
+            mentor_grades = [0,0,0,0]
+            mentee_grades = [0,0,0,0]
+
+            raw_reg = []
+            for index, row, in df.iterrows():
+                if [row["Are you applying to be a mentor or mentee?"]] == "Mentor":
+                    members[0] += 1
+                    if [row["Mentor Grade"]] == "Grade 9":
+                        mentor_grades[0] += 1
+                    elif [row["Mentor Grade"]] == "Grade 10":
+                        mentor_grades[1] += 1
+                    elif [row["Mentor Grade"]] == "Grade 11":
+                        mentor_grades[2] += 1
+                    elif [row["Mentor Grade"]] == "Grade 12":
+                        mentor_grades[3] += 1
+                if [row["Are you applying to be a mentor or mentee?"]] == "Mentee":
+                    members[1] += 1
+                    if [row["Mentee Grade"]] == "Grade 7":
+                        mentee_grades[0] += 1
+                    elif [row["Mentee Grade"]] == "Grade 8":
+                        mentee_grades[1] += 1
+                    elif [row["Mentee Grade"]] == "Grade 9":
+                        mentee_grades[2] += 1
+                    elif [row["Mentee Grade"]] == "Grade 10":
+                        mentee_grades[3] += 1
+
 
             # Auxilium Mentor Log Form (Responses)
             SHEET_ID = '1bSgXuY5LTnIRVculTn6yAEhloYE-WGMjA2gzNTYyVfk'
@@ -185,9 +370,10 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                 raw_logs.append([row["Email Address"], row["What is your full name?"],
                                 row["How much time did you spend mentoring in total this week? Can include work on the side relating to Auxilium (including prep time, making lesson plans, communication, etc.)"]])
 
-            members = [32, 50]
-            mentor_grades = [32, 50, 20, 19]
-            mentee_grades = [12, 80, 30, 19]
+
+            # members = [32, 50]
+            # mentor_grades = [32, 50, 20, 19]
+            # mentee_grades = [12, 80, 30, 19]
 
             def calculateHours(time):
                 """
@@ -202,6 +388,7 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     hours += minutes // 60
                     minutes = minutes % 60
                 return roundToNearest(hours, minutes)
+
 
             def roundToNearest(hours, minutes):
                 """
@@ -220,6 +407,7 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     return float(str(hours)+".75")
                 else:
                     return float(hours+1)
+
 
             processed_logs = {}
             existing_mentors = []

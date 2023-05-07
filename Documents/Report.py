@@ -6,6 +6,40 @@ if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
         getattr(ssl, '_create_unverified_context', None)):
     ssl._create_default_https_context = ssl._create_unverified_context
 
+#Auxilium Registration Form (Responses)
+SHEET_ID = '1lW2umi03rYrF_lIBN0QtQcYVJwd5STlpZWDxqRkyI70'
+SHEET_NAME = 'Form%20Responses%201'
+url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={SHEET_NAME}'
+df = pd.read_csv(url)
+
+members = [0,0]
+mentor_grades = [0,0,0,0]
+mentee_grades = [0,0,0,0]
+
+raw_reg = []
+for index, row, in df.iterrows():
+    if [row["Are you applying to be a mentor or mentee?"]] == "Mentor":
+        members[0] += 1
+        if [row["Mentor Grade"]] == "Grade 9":
+            mentor_grades[0] += 1
+        elif [row["Mentor Grade"]] == "Grade 10":
+            mentor_grades[1] += 1
+        elif [row["Mentor Grade"]] == "Grade 11":
+            mentor_grades[2] += 1
+        elif [row["Mentor Grade"]] == "Grade 12":
+            mentor_grades[3] += 1
+    if [row["Are you applying to be a mentor or mentee?"]] == "Mentee":
+        members[1] += 1
+        if [row["Mentee Grade"]] == "Grade 7":
+            mentee_grades[0] += 1
+        elif [row["Mentee Grade"]] == "Grade 8":
+            mentee_grades[1] += 1
+        elif [row["Mentee Grade"]] == "Grade 9":
+            mentee_grades[2] += 1
+        elif [row["Mentee Grade"]] == "Grade 10":
+            mentee_grades[3] += 1
+
+
 # Auxilium Mentor Log Form (Responses)
 SHEET_ID = '1bSgXuY5LTnIRVculTn6yAEhloYE-WGMjA2gzNTYyVfk'
 SHEET_NAME = 'Form%20Responses%201'
@@ -20,10 +54,9 @@ for index, row in df.iterrows():
                     row["How much time did you spend mentoring in total this week? Can include work on the side relating to Auxilium (including prep time, making lesson plans, communication, etc.)"]])
 
 
-members = [32, 50]
-mentor_grades = [32, 50, 20, 19]
-mentee_grades = [12, 80, 30, 19]
-
+# members = [32, 50]
+# mentor_grades = [32, 50, 20, 19]
+# mentee_grades = [12, 80, 30, 19]
 
 def calculateHours(time):
     """

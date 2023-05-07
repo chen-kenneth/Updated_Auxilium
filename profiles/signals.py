@@ -1,3 +1,7 @@
+"""
+Page to store signals, which alert the user to something
+"""
+
 from django.contrib.auth.models import User
 from django.contrib.auth.signals import user_logged_in
 from django.db.models.signals import post_save

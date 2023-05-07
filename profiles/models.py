@@ -1,3 +1,9 @@
+"""
+Sets up basic infrastructure and functionality for user profiles.
+Includes:
+- Ability to upload and display profile pictures
+"""
+
 import os, uuid
 from io import BytesIO
 from django.db import models

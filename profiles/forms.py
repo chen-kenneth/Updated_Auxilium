@@ -8,7 +8,7 @@ from crispy_forms.layout import Layout, Div, Submit, Field, HTML
 from . import models
 
 
-class UserForm(forms.ModelForm):
+class UserForm(forms.ModelForm): #Form that allows user to 
     class Meta:
         model = get_user_model()
         fields = ['username']
