@@ -104,205 +104,205 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                     mentees.append([row['Full Name'], row['Mentee Grade'], row["Which subject would be your FIRST choice to study?"], row["Which subject would be your SECOND choice to study?"]])
 
             print(mentors, mentees)                       
-            class Mentor:
-                def __init__(self, name, email, school, grade, subj1, subj2, num_mentees):
-                    self.name = name
-                    self.email = email
-                    self.school = school
-                    self.grade = grade
-                    self.subj1 = subj1
-                    self.subj2 = subj2
-                    self.num_mentees = num_mentees
+            # class Mentor:
+            #     def __init__(self, name, email, school, grade, subj1, subj2, num_mentees):
+            #         self.name = name
+            #         self.email = email
+            #         self.school = school
+            #         self.grade = grade
+            #         self.subj1 = subj1
+            #         self.subj2 = subj2
+            #         self.num_mentees = num_mentees
 
-                # @staticmethod
-                # def __str__(self):
-                #     return "Mentor" + self.name + self.grade + self.subj1 + self.subj2
+            #     # @staticmethod
+            #     # def __str__(self):
+            #     #     return "Mentor" + self.name + self.grade + self.subj1 + self.subj2
 
-                def subjChecker(self, mentee):
-                    #Temporarily keep structure so can easily change method to give point values in future to optimize
-                    if self.subj1 == mentee.subj1:
-                        return True
-                    elif self.subj1 == mentee.subj2:
-                        return True
-                    elif self.subj2 == mentee.subj1:
-                        return True
-                    elif self.subj2 == self.subj2:
-                        return True
+            #     def subjChecker(self, mentee):
+            #         #Temporarily keep structure so can easily change method to give point values in future to optimize
+            #         if self.subj1 == mentee.subj1:
+            #             return True
+            #         elif self.subj1 == mentee.subj2:
+            #             return True
+            #         elif self.subj2 == mentee.subj1:
+            #             return True
+            #         elif self.subj2 == self.subj2:
+            #             return True
 
-                def findPairingSubj(self, mentee):
-                    if self.subj1 == mentee.subj1:
-                        return self.subj1
-                    elif self.subj1 == mentee.subj2:
-                        return self.subj1
-                    elif self.subj2 == mentee.subj1:
-                        return self.subj2
-                    elif self.subj2 == self.subj2:
-                        return self.subj2  
+            #     def findPairingSubj(self, mentee):
+            #         if self.subj1 == mentee.subj1:
+            #             return self.subj1
+            #         elif self.subj1 == mentee.subj2:
+            #             return self.subj1
+            #         elif self.subj2 == mentee.subj1:
+            #             return self.subj2
+            #         elif self.subj2 == self.subj2:
+            #             return self.subj2  
             
-                def checkPossibleMentee(self, mentee):
-                    return self.grade - mentee.grade >= 2 and Mentor.subjChecker(self, mentee)
+            #     def checkPossibleMentee(self, mentee):
+            #         return self.grade - mentee.grade >= 2 and Mentor.subjChecker(self, mentee)
                 
-                def findPossibleMentees(self, lst_mentees):
-                    """
-                    Finds all possible mentees for a given mentor
-                    Args:
-                    lst_mentees: a list of all mentees
-                    Returns:
-                    possible_mentees: A 2D list --> [mentee, pairingSubj]
-                    """
-                    for mentee in lst_mentees:
-                        possible_mentees = []
-                        isPossible = Mentor.checkPossibleMentee(self, mentee)
-                        if isPossible:
-                            possible_mentees.append([mentee, Mentor.findPairingSubj(self, mentee)])
-                    return possible_mentees
+            #     def findPossibleMentees(self, lst_mentees):
+            #         """
+            #         Finds all possible mentees for a given mentor
+            #         Args:
+            #         lst_mentees: a list of all mentees
+            #         Returns:
+            #         possible_mentees: A 2D list --> [mentee, pairingSubj]
+            #         """
+            #         for mentee in lst_mentees:
+            #             possible_mentees = []
+            #             isPossible = Mentor.checkPossibleMentee(self, mentee)
+            #             if isPossible:
+            #                 possible_mentees.append([mentee, Mentor.findPairingSubj(self, mentee)])
+            #         return possible_mentees
 
-                def setPossibleMenteesAttr(self, possible_mentees):
-                    """
-                    Void function that assigns a new attribute (.possible_mentees) to a mentor object
-                    Args:
-                    possible_mentees (list): A list of possible mentees (mentee objects) for a mentor
-                    """
-                    setattr(self, "possible_mentees", possible_mentees)
+            #     def setPossibleMenteesAttr(self, possible_mentees):
+            #         """
+            #         Void function that assigns a new attribute (.possible_mentees) to a mentor object
+            #         Args:
+            #         possible_mentees (list): A list of possible mentees (mentee objects) for a mentor
+            #         """
+            #         setattr(self, "possible_mentees", possible_mentees)
 
-                def sortPossibleMentees(self, possible_mentees):
-                    """
-                    Function that sorts a list of potential mentees for a mentor
-                    Args:
-                    possible_mentees: A list of possible mentees for a mentor
-                    Returns:
-                    sorted_possible_mentees: A sorted list of possible mentees for a mentor (sorted according to most niche as well as most prioritized)
-                    """
-                    return sorted(possible_mentees, key=lambda x: len(x[0].possible_mentors))
+            #     def sortPossibleMentees(self, possible_mentees):
+            #         """
+            #         Function that sorts a list of potential mentees for a mentor
+            #         Args:
+            #         possible_mentees: A list of possible mentees for a mentor
+            #         Returns:
+            #         sorted_possible_mentees: A sorted list of possible mentees for a mentor (sorted according to most niche as well as most prioritized)
+            #         """
+            #         return sorted(possible_mentees, key=lambda x: len(x[0].possible_mentors))
                         
                 
-            class Mentee:
-                def __init__(self, name, grade, subj1, subj2):
-                    self.name = name
-                    self.grade = grade
-                    self.subj1 = subj1
-                    self.subj2 = subj2
+            # class Mentee:
+            #     def __init__(self, name, grade, subj1, subj2):
+            #         self.name = name
+            #         self.grade = grade
+            #         self.subj1 = subj1
+            #         self.subj2 = subj2
 
-                # @staticmethod
-                # def __str__(self):
-                #     return "Mentee" + self.name + self.grade + self.subj1 + self.subj2
+            #     # @staticmethod
+            #     # def __str__(self):
+            #     #     return "Mentee" + self.name + self.grade + self.subj1 + self.subj2
 
-                def subjChecker(self, mentor):
-                    if mentor.subj1 == self.subj1:
-                        return True
-                    elif mentor.subj1 == self.subj2:
-                        return True
-                    elif mentor.subj2 == self.subj1:
-                        return True
-                    elif mentor.subj2 == self.subj2:
-                        return True
+            #     def subjChecker(self, mentor):
+            #         if mentor.subj1 == self.subj1:
+            #             return True
+            #         elif mentor.subj1 == self.subj2:
+            #             return True
+            #         elif mentor.subj2 == self.subj1:
+            #             return True
+            #         elif mentor.subj2 == self.subj2:
+            #             return True
 
-                def findPairingSubj(self, mentor):
-                    if mentor.subj1 == self.subj1:
-                        return mentor.subj1
-                    elif mentor.subj1 == self.subj2:
-                        return mentor.subj1
-                    elif mentor.subj2 == self.subj1:
-                        return mentor.subj2
-                    elif mentor.subj2 == self.subj2:
-                        return mentor.subj2  
+            #     def findPairingSubj(self, mentor):
+            #         if mentor.subj1 == self.subj1:
+            #             return mentor.subj1
+            #         elif mentor.subj1 == self.subj2:
+            #             return mentor.subj1
+            #         elif mentor.subj2 == self.subj1:
+            #             return mentor.subj2
+            #         elif mentor.subj2 == self.subj2:
+            #             return mentor.subj2  
 
-                def checkPossibleMentor(self, mentor):
-                    return mentor.grade - self.grade >= 2 and Mentee.subjChecker(self, mentor)
+            #     def checkPossibleMentor(self, mentor):
+            #         return mentor.grade - self.grade >= 2 and Mentee.subjChecker(self, mentor)
 
-                def findPossibleMentors(self, lst_mentors):
-                    """
-                    Finds all possible mentors for a given mentee
-                    Args:
-                    lst_mentors: a list of all mentors
-                    Returns:
-                    possible_mentors: A 2D list --> [mentor, pairingSubj]
-                    """
-                    for mentor in lst_mentors:
-                        possible_mentors = []
-                        isPossible = Mentee.checkPossibleMentor(self, mentor)
-                        if isPossible:
-                            possible_mentors.append([mentor, Mentee.findPairingSubj(self, mentor)])
-                    return possible_mentors
+            #     def findPossibleMentors(self, lst_mentors):
+            #         """
+            #         Finds all possible mentors for a given mentee
+            #         Args:
+            #         lst_mentors: a list of all mentors
+            #         Returns:
+            #         possible_mentors: A 2D list --> [mentor, pairingSubj]
+            #         """
+            #         for mentor in lst_mentors:
+            #             possible_mentors = []
+            #             isPossible = Mentee.checkPossibleMentor(self, mentor)
+            #             if isPossible:
+            #                 possible_mentors.append([mentor, Mentee.findPairingSubj(self, mentor)])
+            #         return possible_mentors
 
-                def setPossibleMentorsAttr(self, possible_mentors):
-                    """
-                    Void function that assigns a new attribute (.possible_mentors) to a mentee object
-                    Args:
-                    possible_mentors (list): A list of possible mentors (mentor objects) for a mentee
-                    """
-                    setattr(self, "possible_mentors", possible_mentors)
+            #     def setPossibleMentorsAttr(self, possible_mentors):
+            #         """
+            #         Void function that assigns a new attribute (.possible_mentors) to a mentee object
+            #         Args:
+            #         possible_mentors (list): A list of possible mentors (mentor objects) for a mentee
+            #         """
+            #         setattr(self, "possible_mentors", possible_mentors)
 
-                def sortPossibleMentors(self, possible_mentors):
-                    """
-                    Function that sorts a list of potential mentors for a mentee
-                    Args:
-                    possible_mentors: A list of possible mentors for a mentee
-                    Returns:
-                    sorted_possible_mentors: A sorted list of possible mentors for a mentee (sorted according to least niche)
-                    """
-                    return sorted(possible_mentors, key=lambda x: len(x[0].possible_mentees))
+            #     def sortPossibleMentors(self, possible_mentors):
+            #         """
+            #         Function that sorts a list of potential mentors for a mentee
+            #         Args:
+            #         possible_mentors: A list of possible mentors for a mentee
+            #         Returns:
+            #         sorted_possible_mentors: A sorted list of possible mentors for a mentee (sorted according to least niche)
+            #         """
+            #         return sorted(possible_mentors, key=lambda x: len(x[0].possible_mentees))
 
-            def pair_mentors_and_mentees(mentors, mentees):
-                pairs = []
+            # def pair_mentors_and_mentees(mentors, mentees):
+            #     pairs = []
                 
-                for mentor in mentors:
-                    possible_mentees = mentor.findPossibleMentees(mentees)
+            #     for mentor in mentors:
+            #         possible_mentees = mentor.findPossibleMentees(mentees)
                     
-                    if len(possible_mentees) == 0:
-                        continue
+            #         if len(possible_mentees) == 0:
+            #             continue
                         
-                    possible_mentees.sort(key=lambda x: mentor.subjChecker(x[0]), reverse=True)
-                    possible_mentees.sort(key=lambda x: mentor.grade - x[0].grade, reverse=True)
+            #         possible_mentees.sort(key=lambda x: mentor.subjChecker(x[0]), reverse=True)
+            #         possible_mentees.sort(key=lambda x: mentor.grade - x[0].grade, reverse=True)
                     
-                    for mentee in possible_mentees:
-                        if mentee[0].num_mentors == 0:
-                            pair = [mentor, mentee[0], mentee[1]]
-                            pairs.append(pair)
-                            mentor.num_mentees += 1
-                            mentee[0].num_mentors += 1
-                            break
+            #         for mentee in possible_mentees:
+            #             if mentee[0].num_mentors == 0:
+            #                 pair = [mentor, mentee[0], mentee[1]]
+            #                 pairs.append(pair)
+            #                 mentor.num_mentees += 1
+            #                 mentee[0].num_mentors += 1
+            #                 break
                 
-                return pairs
+            #     return pairs
 
-            #Process data
-            mentors_list = []
-            mentees_list = []
+            # #Process data
+            # mentors_list = []
+            # mentees_list = []
 
-            for mentor in mentors:
-                mentors_list.append(Mentor(mentor[0], "email", "school", mentor[1], mentor[2], mentor[3], "1"))
+            # for mentor in mentors:
+            #     mentors_list.append(Mentor(mentor[0], "email", "school", mentor[1], mentor[2], mentor[3], "1"))
 
-            for mentee in mentees:
-                mentees_list.append(Mentee(mentee[0], mentee[1], mentee[2], mentee[3]))
+            # for mentee in mentees:
+            #     mentees_list.append(Mentee(mentee[0], mentee[1], mentee[2], mentee[3]))
 
-            for mentor in mentors_list:
-                possible_mentees = []
-                for mentee in mentees_list:
-                    isPossible = mentee.checkPossibleMentor(mentor)
-                    if isPossible:
-                        possible_mentees.append([mentee, mentee.findPairingSubj(mentor)])
-                mentor.setPossibleMenteesAttr(possible_mentees)
+            # for mentor in mentors_list:
+            #     possible_mentees = []
+            #     for mentee in mentees_list:
+            #         isPossible = mentee.checkPossibleMentor(mentor)
+            #         if isPossible:
+            #             possible_mentees.append([mentee, mentee.findPairingSubj(mentor)])
+            #     mentor.setPossibleMenteesAttr(possible_mentees)
 
-            for mentee in mentees_list:
-                possible_mentors = []
-                for mentor in mentors_list:
-                    isPossible = mentee.checkPossibleMentor(mentor)
-                    if isPossible:
-                        possible_mentors.append([mentor, mentee.findPairingSubj(mentor)])
-                mentee.setPossibleMentorsAttr(possible_mentors)
+            # for mentee in mentees_list:
+            #     possible_mentors = []
+            #     for mentor in mentors_list:
+            #         isPossible = mentee.checkPossibleMentor(mentor)
+            #         if isPossible:
+            #             possible_mentors.append([mentor, mentee.findPairingSubj(mentor)])
+            #     mentee.setPossibleMentorsAttr(possible_mentors)
 
-            for mentor in mentors_list:
-                setattr(mentor, "possible_mentees", mentor.sortPossibleMentees(mentor.possible_mentees))
+            # for mentor in mentors_list:
+            #     setattr(mentor, "possible_mentees", mentor.sortPossibleMentees(mentor.possible_mentees))
 
-            for mentee in mentees_list:
-                setattr(mentee, "possible_mentors", mentee.sortPossibleMentors(mentee.possible_mentors))
+            # for mentee in mentees_list:
+            #     setattr(mentee, "possible_mentors", mentee.sortPossibleMentors(mentee.possible_mentors))
 
-            pairing_list = []
+            # pairing_list = []
 
-            for mentor in mentors_list:
-                if len(mentor.possible_mentees) != 0:
-                    #[mentor name, mentee name, subject]
-                    pairing_list.append(mentor.name, mentor.possible_mentees[0][0].name, mentor.possible_mentees[0][1])
+            # for mentor in mentors_list:
+            #     if len(mentor.possible_mentees) != 0:
+            #         #[mentor name, mentee name, subject]
+            #         pairing_list.append(mentor.name, mentor.possible_mentees[0][0].name, mentor.possible_mentees[0][1])
 
             kwargs['pairing_list'] = pairing_list
             return super(PairingPage, self).get(request, *args, **kwargs)
