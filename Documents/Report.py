@@ -18,25 +18,26 @@ mentee_grades = [0,0,0,0]
 
 raw_reg = []
 for index, row, in df.iterrows():
-    if [row["Are you applying to be a mentor or mentee?"]] == "Mentor":
+    print(row["Are you applying to be a mentor or mentee?"])
+    if row["Are you applying to be a mentor or mentee?"] == "Mentor":
         members[0] += 1
-        if [row["Mentor Grade"]] == "Grade 9":
+        if row["Mentor Grade"] == "Grade 9":
             mentor_grades[0] += 1
-        elif [row["Mentor Grade"]] == "Grade 10":
+        elif row["Mentor Grade"] == "Grade 10":
             mentor_grades[1] += 1
-        elif [row["Mentor Grade"]] == "Grade 11":
+        elif row["Mentor Grade"] == "Grade 11":
             mentor_grades[2] += 1
-        elif [row["Mentor Grade"]] == "Grade 12":
+        elif row["Mentor Grade"] == "Grade 12":
             mentor_grades[3] += 1
-    if [row["Are you applying to be a mentor or mentee?"]] == "Mentee":
+    if row["Are you applying to be a mentor or mentee?"] == "Mentee":
         members[1] += 1
-        if [row["Mentee Grade"]] == "Grade 7":
+        if row["Mentee Grade"] == "Grade 7":
             mentee_grades[0] += 1
-        elif [row["Mentee Grade"]] == "Grade 8":
+        elif row["Mentee Grade"] == "Grade 8":
             mentee_grades[1] += 1
-        elif [row["Mentee Grade"]] == "Grade 9":
+        elif row["Mentee Grade"] == "Grade 9":
             mentee_grades[2] += 1
-        elif [row["Mentee Grade"]] == "Grade 10":
+        elif row["Mentee Grade"] == "Grade 10":
             mentee_grades[3] += 1
 
 
