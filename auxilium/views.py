@@ -1,8 +1,8 @@
 import sys
 import requests
 import pandas as pd
-import os
-import ssl
+# import os
+# import ssl
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -15,9 +15,9 @@ from . import forms
 from .utils import SendEmail
 
 # Remove SSL verification certificate for HTTPS connections
-if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
-        getattr(ssl, '_create_unverified_context', None)):
-    ssl._create_default_https_context = ssl._create_unverified_context
+# if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
+#         getattr(ssl, '_create_unverified_context', None)):
+#     ssl._create_default_https_context = ssl._create_unverified_context
 
 class HomePage(generic.TemplateView):
     template_name = 'home.html'
@@ -371,7 +371,6 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
             kwargs['pairing_list'] = pairing_list
             return super(PairingPage, self).get(request, *args, **kwargs)
         except:
-            print("ERROR HERE")
             messages.error(
                 request, f'Show edit profile error - {sys.exc_info()}')
             return redirect('pairing')
@@ -397,7 +396,6 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
 
             raw_reg = []
             for index, row, in df.iterrows():
-                print(row["Are you applying to be a mentor or mentee?"])
                 if row["Are you applying to be a mentor or mentee?"] == "Mentor":
                     members[0] += 1
                     if row["Mentor Grade"] == "Grade 9":

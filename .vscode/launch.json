@@ -12,7 +12,7 @@
             "program": "${workspaceFolder}/manage.py",
             "args": [
                 "runserver",
-                "0.0.0.0:8000"
+                "localhost:8000"
             ],
             "env": {
                 "DJANGO_ENVIRONMENT": "Development"
