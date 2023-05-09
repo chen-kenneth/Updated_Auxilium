@@ -371,6 +371,7 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
             kwargs['pairing_list'] = pairing_list
             return super(PairingPage, self).get(request, *args, **kwargs)
         except:
+            print("ERROR HERE")
             messages.error(
                 request, f'Show edit profile error - {sys.exc_info()}')
             return redirect('pairing')
@@ -431,11 +432,6 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                 raw_logs.append([row["Email Address"], row["What is your full name?"],
                                 row["How much time did you spend mentoring in total this week? Can include work on the side relating to Auxilium (including prep time, making lesson plans, communication, etc.)"]])
 
-
-            # members = [32, 50]
-            # mentor_grades = [32, 50, 20, 19]
-            # mentee_grades = [12, 80, 30, 19]
-
             def calculateHours(time):
                 """
                 Calculates the time that was added in a given log
@@ -449,7 +445,6 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     hours += minutes // 60
                     minutes = minutes % 60
                 return roundToNearest(hours, minutes)
-
 
             def roundToNearest(hours, minutes):
                 """
@@ -468,7 +463,6 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     return float(str(hours)+".75")
                 else:
                     return float(hours+1)
-
 
             processed_logs = {}
             existing_mentors = []
