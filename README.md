@@ -17,5 +17,5 @@ Please contact kennethchen2018@gmail.com for any personal inquiries or suggestio
 
 
 ## Future Improvements
--
+- Improving Google Charts scales in Report
 
