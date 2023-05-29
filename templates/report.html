@@ -91,8 +91,8 @@
             chart.draw(data, options);
         }
 
-        google.charts.setOnLoadCallback(mentorMradeChart);
-        function mentorMradeChart() {
+        google.charts.setOnLoadCallback(mentorGradeChart);
+        function mentorGradeChart() {
             var data = new google.visualization.DataTable();
             data.addColumn('string', 'Grade');
             data.addColumn('number', 'Number');
@@ -111,8 +111,8 @@
             chart.draw(data, options);
         }
 
-        google.charts.setOnLoadCallback(menteeMradeChart);
-        function menteeMradeChart() {
+        google.charts.setOnLoadCallback(menteeGradeChart);
+        function menteeGradeChart() {
             var data = new google.visualization.DataTable();
             data.addColumn('string', 'Grade');
             data.addColumn('number', 'Number');

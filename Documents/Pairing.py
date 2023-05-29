@@ -32,6 +32,7 @@ for index, row in df.iterrows():
              row["Which subject would be your SECOND choice to study?"]])
 
 
+
 class Mentor:
     def __init__(self, name, email, school, grade, subj1, subj2, num_mentees):
         self.name = name
@@ -79,12 +80,12 @@ class Mentor:
         Returns:
           possible_mentees: A 2D list --> [mentee, pairingSubj]
         """
+        curr_possible_mentees = []
         for mentee in lst_mentees:
-            possible_mentees = []
             isPossible = Mentor.checkPossibleMentee(self, mentee)
             if isPossible:
-                possible_mentees.append([mentee, Mentor.findPairingSubj(self, mentee)])
-        return possible_mentees
+                curr_possible_mentees.append([mentee, Mentor.findPairingSubj(self, mentee)])
+        return curr_possible_mentees
 
     def setPossibleMenteesAttr(self, possible_mentees):
         """
@@ -103,6 +104,33 @@ class Mentor:
           sorted_possible_mentees: A sorted list of possible mentees for a mentor (sorted according to most niche as well as most prioritized)
         """
         return sorted(possible_mentees, key=lambda x: len(x[0].possible_mentors))
+
+    def scorePair(self, mentee, mentee_list):
+        """
+        Class method that calculates the "quality" of a specific
+        Args:
+            mentee: instance of Mentee
+            mentee_list: list of all mentees registered
+        """
+        score = 0
+        if self.subj1 == mentee.subj1:
+            score += 0.50
+        elif self.subj1 == mentee.subj2:
+            score += 0.35
+        elif self.subj2 == mentee.subj1:
+            score += 0.35
+        elif self.subj2 == self.subj2:
+            score += 0.20
+
+        if len(self.possible_mentees) != 0:
+            score += (len(mentee_list) - possible_mentees) * 0.02
+
+
+    def setScoreAttr(self):
+        """
+        Function that assigns the score representing the quality of the mentor/mentee pair
+        """
+
 
 
 class Mentee:
@@ -147,14 +175,14 @@ class Mentee:
         Args:
           lst_mentors: a list of all mentors
         Returns:
-          possible_mentors: A 2D list --> [mentor, pairingSubj]
+          curr_possible_mentors: A 2D list --> [mentor, pairingSubj]
         """
+        curr_possible_mentors = []
         for mentor in lst_mentors:
-            possible_mentors = []
             isPossible = Mentee.checkPossibleMentor(self, mentor)
             if isPossible:
-                possible_mentors.append([mentor, Mentee.findPairingSubj(self, mentor)])
-        return possible_mentors
+                curr_possible_mentors.append([mentor, Mentee.findPairingSubj(self, mentor)])
+        return curr_possible_mentors
 
     def setPossibleMentorsAttr(self, possible_mentors):
         """
@@ -195,6 +223,14 @@ def binarySearchString(L, x):
             high = mid - 1
     return -1
 
+
+def scorePairs(mentors, mentees):
+    """
+    Args:
+        mentors: list of mentor objects (sorted)
+        mentees: list of mentee objects (sorted)
+    """
+
 def pair_mentors_and_mentees(mentors, mentees):
     """
     Args:
@@ -226,27 +262,6 @@ def pair_mentors_and_mentees(mentors, mentees):
     return pairs
 
 
-
-    # for mentor in mentors:
-    #     possible_mentees = mentor.findPossibleMentees(mentees)
-    #
-    #     if len(possible_mentees) == 0:
-    #         continue
-    #
-    #     possible_mentees.sort(key=lambda x: mentor.subjChecker(x[0]), reverse=True)
-    #     possible_mentees.sort(key=lambda x: mentor.grade - x[0].grade, reverse=True)
-    #
-    #     for mentee in possible_mentees:
-    #         if len(mentee[0].possible_mentors) == 0:
-    #             pair = [mentor, mentee[0], mentee[1]]
-    #             pairs.append(pair)
-    #             mentor.num_mentees += 1
-    #             mentee[0].num_mentors += 1
-    #             break
-    #
-    # return pairs
-
-
 # Process data
 mentors_list = []
 mentees_list = []
@@ -258,27 +273,28 @@ for mentee in mentees:
     mentees_list.append(Mentee(mentee[0], mentee[1], mentee[2], mentee[3]))
 
 for mentor in mentors_list:
-    possible_mentees = []
-    for mentee in mentees_list:
-        isPossible = mentee.checkPossibleMentor(mentor)
-        if isPossible:
-            possible_mentees.append([mentee, mentee.findPairingSubj(mentor)])
+    # for mentee in mentees_list:
+    #     isPossible = mentee.checkPossibleMentor(mentor)
+    #     if isPossible:
+    #         possible_mentees.append([mentee, mentee.findPairingSubj(mentor)])
+    possible_mentees = mentor.findPossibleMentees(mentees_list)
     mentor.setPossibleMenteesAttr(possible_mentees)
 
 for mentee in mentees_list:
-    possible_mentors = []
-    for mentor in mentors_list:
-        isPossible = mentee.checkPossibleMentor(mentor)
-        if isPossible:
-            possible_mentors.append([mentor, mentee.findPairingSubj(mentor)])
+    possible_mentors = mentee.findPossibleMentors(mentors_list)
     mentee.setPossibleMentorsAttr(possible_mentors)
 
+# For each mentor, sort their possible_mentees list, in the order of least to most possible mentors
+# That way, the mentees that have the fewest possible mentors are paired first, more likely to lead to a global optimum
 for mentor in mentors_list:
     setattr(mentor, "possible_mentees", mentor.sortPossibleMentees(mentor.possible_mentees))
-
+# Likewise vice versa
 for mentee in mentees_list:
     setattr(mentee, "possible_mentors", mentee.sortPossibleMentors(mentee.possible_mentors))
 
 pairing_list = pair_mentors_and_mentees(mentors_list, mentees_list)
+
+# Output final pairing list
 for i in pairing_list:
-    print(i[0].name, i[1].name, i[2])
+    print(i[2], i[0].name, i[1].name)
+print(len(pairing_list))

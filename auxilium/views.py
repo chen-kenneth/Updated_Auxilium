@@ -1,8 +1,8 @@
 import sys
 import requests
 import pandas as pd
-# import os
-# import ssl
+import os
+import ssl
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -15,9 +15,9 @@ from . import forms
 from .utils import SendEmail
 
 # Remove SSL verification certificate for HTTPS connections
-# if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
-#         getattr(ssl, '_create_unverified_context', None)):
-#     ssl._create_default_https_context = ssl._create_unverified_context
+if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
+        getattr(ssl, '_create_unverified_context', None)):
+    ssl._create_default_https_context = ssl._create_unverified_context
 
 class HomePage(generic.TemplateView):
     template_name = 'home.html'
@@ -113,6 +113,7 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                         row["Which subject would be your SECOND choice to study?"]])
 
 
+
             class Mentor:
                 def __init__(self, name, email, school, grade, subj1, subj2, num_mentees):
                     self.name = name
@@ -160,12 +161,12 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                     Returns:
                     possible_mentees: A 2D list --> [mentee, pairingSubj]
                     """
+                    curr_possible_mentees = []
                     for mentee in lst_mentees:
-                        possible_mentees = []
                         isPossible = Mentor.checkPossibleMentee(self, mentee)
                         if isPossible:
-                            possible_mentees.append([mentee, Mentor.findPairingSubj(self, mentee)])
-                    return possible_mentees
+                            curr_possible_mentees.append([mentee, Mentor.findPairingSubj(self, mentee)])
+                    return curr_possible_mentees
 
                 def setPossibleMenteesAttr(self, possible_mentees):
                     """
@@ -184,6 +185,30 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                     sorted_possible_mentees: A sorted list of possible mentees for a mentor (sorted according to most niche as well as most prioritized)
                     """
                     return sorted(possible_mentees, key=lambda x: len(x[0].possible_mentors))
+
+                def scorePair(self, mentee, mentee_list):
+                    """
+                    Class method that calculates the "quality" of a specific
+                    Args:
+                        mentee: instance of Mentee
+                        mentee_list: list of all mentees registered
+                    """
+                    score = 0
+                    if self.subj1 == mentee.subj1:
+                        score += 0.50
+                    elif self.subj1 == mentee.subj2:
+                        score += 0.35
+                    elif self.subj2 == mentee.subj1:
+                        score += 0.35
+                    elif self.subj2 == self.subj2:
+                        score += 0.20
+
+                    if len(self.possible_mentees) != 0:
+                        score += (len(mentee_list) - possible_mentees) * 0.02
+
+
+
+
 
 
             class Mentee:
@@ -228,14 +253,14 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                     Args:
                     lst_mentors: a list of all mentors
                     Returns:
-                    possible_mentors: A 2D list --> [mentor, pairingSubj]
+                    curr_possible_mentors: A 2D list --> [mentor, pairingSubj]
                     """
+                    curr_possible_mentors = []
                     for mentor in lst_mentors:
-                        possible_mentors = []
                         isPossible = Mentee.checkPossibleMentor(self, mentor)
                         if isPossible:
-                            possible_mentors.append([mentor, Mentee.findPairingSubj(self, mentor)])
-                    return possible_mentors
+                            curr_possible_mentors.append([mentor, Mentee.findPairingSubj(self, mentor)])
+                    return curr_possible_mentors
 
                 def setPossibleMentorsAttr(self, possible_mentors):
                     """
@@ -276,6 +301,14 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                         high = mid - 1
                 return -1
 
+
+            def scorePairs(mentors, mentees):
+                """
+                Args:
+                    mentors: list of mentor objects (sorted)
+                    mentees: list of mentee objects (sorted)
+                """
+
             def pair_mentors_and_mentees(mentors, mentees):
                 """
                 Args:
@@ -307,27 +340,6 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                 return pairs
 
 
-
-                # for mentor in mentors:
-                #     possible_mentees = mentor.findPossibleMentees(mentees)
-                #
-                #     if len(possible_mentees) == 0:
-                #         continue
-                #
-                #     possible_mentees.sort(key=lambda x: mentor.subjChecker(x[0]), reverse=True)
-                #     possible_mentees.sort(key=lambda x: mentor.grade - x[0].grade, reverse=True)
-                #
-                #     for mentee in possible_mentees:
-                #         if len(mentee[0].possible_mentors) == 0:
-                #             pair = [mentor, mentee[0], mentee[1]]
-                #             pairs.append(pair)
-                #             mentor.num_mentees += 1
-                #             mentee[0].num_mentors += 1
-                #             break
-                #
-                # return pairs
-
-
             # Process data
             mentors_list = []
             mentees_list = []
@@ -339,35 +351,29 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                 mentees_list.append(Mentee(mentee[0], mentee[1], mentee[2], mentee[3]))
 
             for mentor in mentors_list:
-                possible_mentees = []
-                for mentee in mentees_list:
-                    isPossible = mentee.checkPossibleMentor(mentor)
-                    if isPossible:
-                        possible_mentees.append([mentee, mentee.findPairingSubj(mentor)])
+                # for mentee in mentees_list:
+                #     isPossible = mentee.checkPossibleMentor(mentor)
+                #     if isPossible:
+                #         possible_mentees.append([mentee, mentee.findPairingSubj(mentor)])
+                possible_mentees = mentor.findPossibleMentees(mentees_list)
                 mentor.setPossibleMenteesAttr(possible_mentees)
 
             for mentee in mentees_list:
-                possible_mentors = []
-                for mentor in mentors_list:
-                    isPossible = mentee.checkPossibleMentor(mentor)
-                    if isPossible:
-                        possible_mentors.append([mentor, mentee.findPairingSubj(mentor)])
+                possible_mentors = mentee.findPossibleMentors(mentors_list)
                 mentee.setPossibleMentorsAttr(possible_mentors)
 
+            # For each mentor, sort their possible_mentees list, in the order of least to most possible mentors
+            # That way, the mentees that have the fewest possible mentors are paired first, more likely to lead to a global optimum
             for mentor in mentors_list:
                 setattr(mentor, "possible_mentees", mentor.sortPossibleMentees(mentor.possible_mentees))
-
+            # Likewise vice versa
             for mentee in mentees_list:
                 setattr(mentee, "possible_mentors", mentee.sortPossibleMentors(mentee.possible_mentors))
 
-            pairing_list_objects = pair_mentors_and_mentees(mentors_list, mentees_list)
+            temp_list = pair_mentors_and_mentees(mentors_list, mentees_list)
             pairing_list = []
-            for i in pairing_list_objects:
-                pairing_list.append([i[0].name, i[1].name, i[2]])
-            # pairing_list = [
-            #     ['Science', 'Mentor Ken', 'John Doe'],
-            #     ['Geography', 'Jordon John', 'Kendra Joe']
-            # ]
+            for i in temp_list:
+                pairing_list.append([i[2], i[0].name, i[1].name])
             kwargs['pairing_list'] = pairing_list
             return super(PairingPage, self).get(request, *args, **kwargs)
         except:
@@ -385,15 +391,15 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
     def get(self, request, *args, **kwargs):
         try:
             user = request.user
-            #Auxilium Registration Form (Responses)
+            # Auxilium Registration Form (Responses)
             SHEET_ID = '1lW2umi03rYrF_lIBN0QtQcYVJwd5STlpZWDxqRkyI70'
             SHEET_NAME = 'Form%20Responses%201'
             url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={SHEET_NAME}'
             df = pd.read_csv(url)
 
-            members = [0,0]
-            mentor_grades = [0,0,0,0]
-            mentee_grades = [0,0,0,0]
+            members = [0, 0]
+            mentor_grades = [0, 0, 0, 0]
+            mentee_grades = [0, 0, 0, 0]
 
             raw_reg = []
             for index, row, in df.iterrows():
@@ -418,7 +424,6 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     elif row["Mentee Grade"] == "Grade 10":
                         mentee_grades[3] += 1
 
-
             # Auxilium Mentor Log Form (Responses)
             SHEET_ID = '1bSgXuY5LTnIRVculTn6yAEhloYE-WGMjA2gzNTYyVfk'
             SHEET_NAME = 'Form%20Responses%201'
@@ -430,7 +435,79 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
             raw_logs = []
             for index, row in df.iterrows():
                 raw_logs.append([row["Email Address"], row["What is your full name?"],
-                                row["How much time did you spend mentoring in total this week? Can include work on the side relating to Auxilium (including prep time, making lesson plans, communication, etc.)"]])
+                                row[
+                                    "How much time did you spend mentoring in total this week? Can include work on the side relating to Auxilium (including prep time, making lesson plans, communication, etc.)"],
+                                row["What is the name of your mentee?"]])
+
+
+            def binarySearchString(L, x):
+                if len(L) == 0:
+                    return -1
+                low = 0
+                high = len(L) - 1
+                while low <= high:
+
+                    mid = low + (high - low) // 2
+
+                    if L[mid] == x:
+                        return mid
+
+                    elif L[mid] < x:
+                        low = mid + 1
+
+                    else:
+                        high = mid - 1
+                return -1
+
+
+            class Log:
+                def __init__(self, email, mentor_name, time, mentee_name):
+                    self.email = email
+                    self.mentor_name = mentor_name
+                    self.time = time
+                    self.mentee_name = mentee_name
+
+
+            class Mentor:
+                def __init__(self, mentor_name, email, time, mentee_name):
+                    self.mentor_name = mentor_name
+                    self.email = email
+                    self.time = calculateHours(time)
+                    self.mentee_name = mentee_name
+                    self.num_logs = 0  # Also track the number of logs a mentor has to check for errors
+
+                def updateTime(self, log):
+                    self.time += calculateHours(log.time)
+
+                def updateNumLogs(self):
+                    self.num_logs += 1
+
+            def processName(name):
+                """Formats name to make it easy to compare"""
+                return name.lower().replace(" ","")
+
+            def duplicateChecker(all_mentors, log):
+                """
+                Function that does a comprehensive check to see whether or not mentor already is in database
+                Args:
+                    all_mentors (list): a list of all unique mentor objects which exist right now
+                    log (Log object): the current log being processed
+                Returns:
+                    (str) A string representing the type of match that is found, and its specified value
+
+                """
+                if len(all_mentors) == 0:
+                    return False, None
+                for mentor_obj in all_mentors:
+                    if processName(mentor_obj.mentor_name) == processName(log.mentor_name):
+                        return "Mentor", mentor_obj
+                    elif processName(mentor_obj.mentee_name) == processName(log.mentee_name):
+                        return "Mentee", mentor_obj
+                    elif mentor_obj.email == log.email:
+                        return "Email", mentor_obj
+                else:
+                    return False, None
+
 
             def calculateHours(time):
                 """
@@ -446,6 +523,7 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     minutes = minutes % 60
                 return roundToNearest(hours, minutes)
 
+
             def roundToNearest(hours, minutes):
                 """
                 Function that rounds a mentor's hours for a given week to the nearest 15 minutes.
@@ -456,33 +534,55 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                 if 0 <= minutes < 7.5:
                     return float(hours)
                 elif minutes < 22.5:
-                    return float(str(hours)+".25")
+                    return float(str(hours) + ".25")
                 elif minutes < 37.5:
-                    return float(str(hours)+".5")
+                    return float(str(hours) + ".5")
                 elif minutes < 52.5:
-                    return float(str(hours)+".75")
+                    return float(str(hours) + ".75")
                 else:
-                    return float(hours+1)
+                    return float(hours + 1)
+
+
+            def flagLikelyErrors(mentor):
+                """
+                Flags mentors with extremely low number of logs (likely to be misinputs)
+                """
+                if mentor.num_logs <= 1:
+                    return "Mentor: " + mentor.mentor_name + " Mentee: " + mentor.mentee_name
+
 
             processed_logs = {}
             existing_mentors = []
             hour_logs = []
+            class_lst_log = []
 
+            # Adds each log into a list where they become objects of Log class instead
             for entry in raw_logs:
-                email, name, time = entry[0], entry[1], entry[2]
-                # Checks exclusively name for duplicates --> if there is name duplicate check for [email, name] in existing_mentors
-                if name in existing_mentors:
-                    processed_logs[name] += calculateHours(time)
+                email, mentor_name, time, mentee_name = entry[0], entry[1], entry[2], entry[
+                    3]
+                obj_entry = Log(email, mentor_name, time, mentee_name)
+                matchType, matchingValue = duplicateChecker(existing_mentors, obj_entry)
+                # Writing code structure in this form to leave easy room for future adjustments
+                if matchType == "Mentor":
+                    matchingValue.updateTime(obj_entry)
+                    matchingValue.updateNumLogs()
+                elif matchType == "Mentee":
+                    matchingValue.updateTime(obj_entry)
+                    matchingValue.updateNumLogs()
+                elif matchType == "Email":
+                    matchingValue.updatedTime(obj_entry)
+                    matchingValue.updateNumLogs()
                 else:
-                    processed_logs[name] = calculateHours(time)
-                    existing_mentors.append(name)
+                    existing_mentors.append(Mentor(mentor_name, email, time, mentee_name))
 
-            for i in processed_logs:
-                hour_logs.append([i, processed_logs[i]])
+            for mentor in existing_mentors:
+                hour_logs.append([mentor.mentor_name, mentor.time])
+                print(flagLikelyErrors(mentor))
             kwargs['members'] = members
             kwargs['mentor_grades'] = mentor_grades
             kwargs['mentee_grades'] = mentee_grades
             kwargs['hour_logs'] = hour_logs
+
             return super(ReportPage, self).get(request, *args, **kwargs)
         except:
             messages.error(
