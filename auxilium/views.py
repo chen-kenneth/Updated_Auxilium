@@ -2,7 +2,7 @@
 views
 ICS4U
 Kenneth Chen
-June, 2023
+June 2023
 Description: Sets up views and handlers for webpages. Handles HTTP requests and generates responses, also rendering HTML templates.
 - Home
 - Programs

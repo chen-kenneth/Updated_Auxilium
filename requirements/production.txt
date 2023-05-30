@@ -1,7 +1,12 @@
+"""
+ICS4U
+Kenneth Chen
+June 2023
+Extra packages required for production
+"""
+
 # python -m venv venv
 # python -m pip install --upgrade pip
 # pip install -r requirements\development.txt --upgrade
 
 -r base.txt
-
-# Extra stuff required for production like Prod Database interfacing packages

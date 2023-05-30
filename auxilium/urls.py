@@ -2,8 +2,8 @@
 urls
 ICS4U
 Kenneth Chen
-June, 2023
-Description: Defines URL patterns and routs incoming requests to corresponding view.
+June 2023
+Description: Defines URL patterns and routes incoming requests to corresponding view.
 """
 
 from django.urls import include, path, reverse_lazy

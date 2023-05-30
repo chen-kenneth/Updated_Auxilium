@@ -1,3 +1,10 @@
+"""
+ICS4U
+Kenneth Chen
+June 2023
+Installation requirements for development (ot required for deployment of production code)
+"""
+
 # python -m venv venv
 # python -m pip install --upgrade pip setuptools
 # pip install -r requirements\development.txt --upgrade

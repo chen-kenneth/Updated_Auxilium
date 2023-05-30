@@ -1,3 +1,10 @@
+"""
+ICS4U
+Kenneth Chen
+June 2023
+General installation requirements
+"""
+
 Django>=4.0.0
 daphne>=2.5.0                       # Django ASGI deployment for production
 django-allauth>=0.42.0              # Authentication, registration, account management as well as 3rd party (social) account authentication
