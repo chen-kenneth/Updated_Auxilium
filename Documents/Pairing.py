@@ -31,8 +31,6 @@ for index, row in df.iterrows():
             [row['Full Name'], row['Mentee Grade'], row["Which subject would be your FIRST choice to study?"],
              row["Which subject would be your SECOND choice to study?"]])
 
-
-
 class Mentor:
     def __init__(self, name, email, school, grade, subj1, subj2, num_mentees):
         self.name = name
@@ -43,6 +41,7 @@ class Mentor:
         self.subj2 = subj2
         self.num_mentees = int(num_mentees)
         self.possible_mentees = ""
+        self.paired_mentee = ""
 
     # @staticmethod
     # def __str__(self):
@@ -104,34 +103,6 @@ class Mentor:
           sorted_possible_mentees: A sorted list of possible mentees for a mentor (sorted according to most niche as well as most prioritized)
         """
         return sorted(possible_mentees, key=lambda x: len(x[0].possible_mentors))
-
-    def scorePair(self, mentee, mentee_list):
-        """
-        Class method that calculates the "quality" of a specific
-        Args:
-            mentee: instance of Mentee
-            mentee_list: list of all mentees registered
-        """
-        score = 0
-        if self.subj1 == mentee.subj1:
-            score += 0.50
-        elif self.subj1 == mentee.subj2:
-            score += 0.35
-        elif self.subj2 == mentee.subj1:
-            score += 0.35
-        elif self.subj2 == self.subj2:
-            score += 0.20
-
-        if len(self.possible_mentees) != 0:
-            score += (len(mentee_list) - possible_mentees) * 0.02
-
-
-    def setScoreAttr(self):
-        """
-        Function that assigns the score representing the quality of the mentor/mentee pair
-        """
-
-
 
 class Mentee:
     def __init__(self, name, grade, subj1, subj2):
@@ -202,7 +173,6 @@ class Mentee:
         """
         return sorted(possible_mentors, key=lambda x: len(x[0].possible_mentees))
 
-
 def binarySearchString(L, x):
     if len(L) == 0:
         return -1
@@ -222,7 +192,6 @@ def binarySearchString(L, x):
         else:
             high = mid - 1
     return -1
-
 
 def scorePairs(mentors, mentees):
     """
@@ -245,6 +214,7 @@ def pair_mentors_and_mentees(mentors, mentees):
         if len(mentors) < 40:
             while mentor.possible_mentees[index][0].paired_mentor == "":
                 setattr(mentor.possible_mentees[index][0], "paired_mentor", mentor)
+                setattr(mentor, "paired_mentee", mentor.possible_mentees[index][0])
                 pairs.append([mentor, mentor.possible_mentees[index][0], mentor.possible_mentees[index][1]])
             else:
                 index += 1
@@ -255,6 +225,7 @@ def pair_mentors_and_mentees(mentors, mentees):
                     break
             else:
                 setattr(mentor.possible_mentees[index][0], "paired_mentor", mentor)  # set as attribute just in case and for ease of access later on
+                setattr(mentor, "paired_mentee", mentor.possible_mentees[index][0])
                 pairs.append([mentor, mentor.possible_mentees[index][0], mentor.possible_mentees[index][1]])
                 already_paired.append(mentor.possible_mentees[index][0].name)
                 already_paired.sort()
@@ -298,3 +269,15 @@ pairing_list = pair_mentors_and_mentees(mentors_list, mentees_list)
 for i in pairing_list:
     print(i[2], i[0].name, i[1].name)
 print(len(pairing_list))
+
+# Outputs all unpaired mentees --> adminstator should go to spreadsheet and manually highlight unpaired mentees
+print("Unpaired Mentees:")
+for mentee in mentees_list:
+    if mentee.paired_mentor == "":
+        print(mentee.name)
+
+# Outputs all unpaired mentors --> adminstator should go to spreadsheet and manually highlight unpaired mentors
+print("Unpaired Mentors")
+for mentor in mentors_list:
+    if mentor.paired_mentee == "":
+        print(mentor.name)
