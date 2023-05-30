@@ -1,7 +1,18 @@
-{% extends "base.html" %}
+{% extends "base.html" %} {# Inherits sections and information from base.html #}
 {% load i18n %}
 {% load static %}
 {% load compress %}
+
+{% comment %}
+Webpage that displays the statistics report for the admin user.
+
+Displayss:
+- Number of mentors and mentees
+- Mentor and mentee grade demographics
+- The number of volunteer hours logged for each mentor
+
+Also flags likely typos in the console output.
+{% endcomment %}
 
 {% block head_title %}{{ block.super }} - {{ block.super }}{% endblock head_title %}
 
@@ -29,6 +40,7 @@
 {% block splash %}
 {% endblock splash %}
 
+<!-- Specifies placement of charts on the Report Page (charts rendered later in file)-->
 {% block content %}
     <div class="container mt-5">
         <div class="row">
@@ -69,6 +81,7 @@
     </div>
 {% endblock content %}
 
+<!-- Javascript code for rendering charts using Google Library-->
 {% block scripts %}
     <script type="text/javascript">
         google.charts.load('current', {'packages':['corechart']});

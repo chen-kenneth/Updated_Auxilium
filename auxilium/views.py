@@ -470,17 +470,33 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
 
             class Mentor:
                 def __init__(self, mentor_name, email, time, mentee_name):
+                    """
+                    Initializes instance of Mentor class
+                    Args:
+                        mentor_name (str): the name of the mentor
+                        email (str): the mentor's email
+                        time (str): the time in HH:MM:SS, which will then be rounded to nearest 15 mins, and assigned as attribute as a float
+                        mentee_name (str): the name of the mentee paired with the mentor
+                    """
                     self.mentor_name = mentor_name
                     self.email = email
                     self.time = calculateHours(time)
                     self.mentee_name = mentee_name
-                    self.num_logs = 0  # Also track the number of logs a mentor has to check for errors
+                    self._num_logs = 0  # Also track the number of logs a mentor has to check for errors
 
                 def updateTime(self, log):
+                    """
+                    Updates the time attribute of a Mentor instance
+                    Args:
+                        log: instance of Log
+                    """
                     self.time += calculateHours(log.time)
 
                 def updateNumLogs(self):
-                    self.num_logs += 1
+                    """
+                    Updates the number of logs a mentor has inputted (to keep track of likely misinputs)
+                    """
+                    self._num_logs += 1
 
             def processName(name):
                 """Formats name to make it easy to compare"""
@@ -488,32 +504,37 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
 
             def duplicateChecker(all_mentors, log):
                 """
-                Function that does a comprehensive check to see whether or not mentor already is in database
+                Function that does a comprehensive check to see whether or not mentor already is in database. Formats all names by getting rid of spaces and uppercases.
+                1. Checks whether or not mentor name matches with another mentor in database
+                2. Checks whether or not mentee name matches with a corresponding mentee already in database
+                3. Checks whether or not the email matches with another email already in database (emails will be case-sensitive)
                 Args:
                     all_mentors (list): a list of all unique mentor objects which exist right now
                     log (Log object): the current log being processed
                 Returns:
-                    (str) A string representing the type of match that is found, and its specified value
-
+                    (str) A string representing the type of match that is found
+                    (Mentor obj): the matching pre-existing mentor object
                 """
                 if len(all_mentors) == 0:
                     return False, None
-                for mentor_obj in all_mentors:
+                for mentor_obj in all_mentors: #Loops through all mentor objects in existing databse of mentors
                     if processName(mentor_obj.mentor_name) == processName(log.mentor_name):
                         return "Mentor", mentor_obj
                     elif processName(mentor_obj.mentee_name) == processName(log.mentee_name):
                         return "Mentee", mentor_obj
                     elif mentor_obj.email == log.email:
                         return "Email", mentor_obj
-                else:
+                else: # Returns False and None if no match is found
                     return False, None
 
 
             def calculateHours(time):
                 """
                 Calculates the time that was added in a given log
-                :param time (str): raw input of time --> H:MM:SS
-                :return (float)
+                Args:
+                    time (str): raw input of time --> H:MM:SS
+                Returns:
+                    (float): a decimal that represents the new calculated amount of time a mentor has logged
                 """
                 h = time.split(":")
                 hours = int(h[0])
@@ -527,9 +548,11 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
             def roundToNearest(hours, minutes):
                 """
                 Function that rounds a mentor's hours for a given week to the nearest 15 minutes.
-                :param hours: int
-                :param minutes: int
-                :return: float that represents their rounded logging hours (ie: 1.5 --> 1 hour 30 minutes)
+                Args:
+                    hours (int): the number of hours that mentor has logged
+                    minutes (int): the number of number that mentor has logged
+                Returns:
+                    (float): a decimal that represents their rounded logging hours (ie: 1.5 --> 1 hour 30 minutes)
                 """
                 if 0 <= minutes < 7.5:
                     return float(hours)
@@ -547,14 +570,12 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                 """
                 Flags mentors with extremely low number of logs (likely to be misinputs)
                 """
-                if mentor.num_logs <= 1:
+                if mentor._num_logs <= 1:
                     return "Mentor: " + mentor.mentor_name + " Mentee: " + mentor.mentee_name
 
-
-            processed_logs = {}
+            # Main driver code
             existing_mentors = []
             hour_logs = []
-            class_lst_log = []
 
             # Adds each log into a list where they become objects of Log class instead
             for entry in raw_logs:
@@ -575,9 +596,12 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                 else:
                     existing_mentors.append(Mentor(mentor_name, email, time, mentee_name))
 
-            for mentor in existing_mentors:
+            # Loops through each mentor to flag whether or not they are likely to be a misinput or typo
+            print("Flagged mentors:")
+            for mentor in existing_mentors: 
                 hour_logs.append([mentor.mentor_name, mentor.time])
                 print(flagLikelyErrors(mentor))
+            #Prepare to export information to report.html where data will be charted
             kwargs['members'] = members
             kwargs['mentor_grades'] = mentor_grades
             kwargs['mentee_grades'] = mentee_grades

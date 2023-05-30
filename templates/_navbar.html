@@ -1,4 +1,6 @@
-{% load i18n %}
+{# Navigation bar #}
+
+{% load i18n %} {# Library for  internationalization and translation #}
 
 <li class="nav-item"><a {% if active_link == "programs" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'programs' %}">Programs</a></li>
 <li class="nav-item"><a {% if active_link == "resources" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'resources' %}">Resources</a></li>
@@ -6,7 +8,7 @@
 <li class="nav-item"><a {% if active_link == "loghours" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'loghours' %}">Log Hours</a></li>
 <li class="nav-item"><a {% if active_link == "about" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'about' %}">About</a></li>
 
-{# Still need to allow individual mentors/mentees to log into their own system? #}
+{# Only logged-in superuser is able to see the navbar link for pairing and report #}
 
 {% if user.is_authenticated %}
     {% if user.is_superuser %}
@@ -14,3 +16,5 @@
         <li class="nav-item"><a {% if active_link == "report" %}  class="nav-link active" {% else %} class="nav-link" {% endif %} href="{% url 'report' %}">Report</a></li>
     {% endif %}
 {% endif %}
+
+{# FUTURE IMPROVEMENT: Allow individual mentors/mentees to log in and see their own pairings/hours --> email will suffice for V1.0 #}
