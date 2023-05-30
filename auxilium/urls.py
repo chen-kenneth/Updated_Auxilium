@@ -1,3 +1,11 @@
+"""
+urls
+ICS4U
+Kenneth Chen
+June, 2023
+Description: Defines URL patterns and routs incoming requests to corresponding view
+"""
+
 from django.urls import include, path, reverse_lazy
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
@@ -10,12 +18,17 @@ sitemaps = {
 }
 
 urlpatterns = [
-    # Remove Django admin login for security reason
+    # Remove Django admin login for security
     path('admin/', admin.site.urls),
+
+    # Sitemap
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps},
          name='django.contrib.sitemaps.views.sitemap'),
 
+    # Home page
     path('', views.HomePage.as_view(), name='home'),
+
+    # Other pages
     path('programs/', views.ProgramsPage.as_view(), name='programs'),
     path('resources/', views.ResourcesPage.as_view(), name='resources'),
     path('registration/', views.RegistrationPage.as_view(), name='registration'),
@@ -24,8 +37,10 @@ urlpatterns = [
     path('pairing/', views.PairingPage.as_view(), name='pairing'),
     path('report/', views.ReportPage.as_view(), name='report'),
 
-
+    # User authentication URLs
     path('accounts/', include('allauth.urls')),
+
+    # 
     path('accounts/profile/', include('profiles.urls', namespace='profiles')),
 ]
 

@@ -1,3 +1,19 @@
+"""
+views
+ICS4U
+Kenneth Chen
+June, 2023
+Description: Sets up views and handlers for webpages. Handles HTTP requests and generates responses, also rendering HTML templates.
+- Home
+- Programs
+- Resources
+- Registration
+- Log Hours
+- About
+- Pairing
+- Report
+"""
+
 import sys
 import requests
 import pandas as pd
@@ -15,6 +31,7 @@ from . import forms
 from .utils import SendEmail
 
 # Remove SSL verification certificate for HTTPS connections
+"""INCLUDE ONLY WHEN TESTING LOCAL DEVELOPMENT; REMOVE IN PRODUCTION CODE"""
 if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
         getattr(ssl, '_create_unverified_context', None)):
     ssl._create_default_https_context = ssl._create_unverified_context
@@ -40,8 +57,8 @@ class LogHoursPage(generic.TemplateView):
 
 
 class AboutPage(generic.TemplateView):
-    template_name = 'about.html'
-    http_method_names = ['get', 'post']
+    template_name = 'about.html' #Renders about.html
+    http_method_names = ['get', 'post'] #Handles both GET and POST requests
 
     def get(self, request, *args, **kwargs):
         try:

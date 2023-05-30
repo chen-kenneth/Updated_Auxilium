@@ -20,7 +20,7 @@ djangorestframework>=3.12.4     # REST Web APIs
 # django-multiselectfield>=0.1.12 # Multiple select model and form field
 # django-q>=1.3.3                 # Django task queue (Send Email), use local database as broker, Celery does't support local database as broker
 
-hashids>=1.3.1                  # For generate encrypt id for path
+hashids>=1.3.1                  # To generate encrypt id for path
 pillow>=7.2.0                   # Handle image
 requests>=2.24.0                # HTTP requests
 dj-rest-auth>=2.2.2             # Django REST Authtication (django-allauth and djangorestframework)

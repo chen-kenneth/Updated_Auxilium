@@ -8,14 +8,16 @@ Auxilium is a student-led non-profit organization that seeks to promote educatio
 - Automated and efficient mentor-mentee pairing process
 - Automated and efficient mentor volunteer hour logging
 
-## Support
-
-Please contact contact@theauxilium.com if bugs or errors are encountered
-Please contact kennethchen2018@gmail.com for any personal inquiries or suggestions about the website.
-
-## Sources
-
+## Installation
+Please see requirements.txt for the required packages and commands to install them.
 
 ## Future Improvements
 - Improving Google Charts scales in Report
 
+## Support
+
+Please contact contact@theauxilium.com if bugs or errors are encountered.
+Please contact kennethchen2018@gmail.com for any personal inquiries or suggestions about the website.
+
+## Sources
+- 

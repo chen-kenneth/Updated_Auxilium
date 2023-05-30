@@ -10,6 +10,9 @@ from captcha.fields import ReCaptchaField
 from captcha.widgets import ReCaptchaV3
 
 class AllauthSignupForm(SignupForm):
+    """
+    Class that sets up form through which users register a new account.
+    """
     password1 = PasswordField(label=_("Password"))
     password2 = PasswordField(label=_("Password (again)"))
     captcha = ReCaptchaField(label='', widget=ReCaptchaV3)
@@ -18,12 +21,18 @@ class AllauthSignupForm(SignupForm):
         return super(AllauthSignupForm, self).login(*args, **kwargs)
 
 class AllauthLoginForm(LoginForm):
+    """
+    Class that sets up form through which users log into a pre-existing account
+    """
     captcha = ReCaptchaField(label='', widget=ReCaptchaV3)
 
     def login(self, *args, **kwargs):
         return super(AllauthLoginForm, self).login(*args, **kwargs)
 
 class ContactForm(forms.Form):
+    """
+    Class to set up form through which users can contact the adminstration using email
+    """
     from_email = forms.EmailField(required=True)
     subject = forms.CharField(required=True)
     message = forms.CharField(widget=forms.Textarea, required=True)
