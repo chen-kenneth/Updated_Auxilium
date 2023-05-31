@@ -56,6 +56,14 @@ for index, row in df.iterrows():
 
 
 def binarySearchString(L, x):
+    """
+    Does a binary search through a list to determine index of a string. Used in program to find mentor name location in database.
+    Args:
+        L (list): list of strings being searched through --> mentor names
+        x (str): the target string to be found
+    Returns:
+        (int): index of target string, -1 if not found
+    """
     if len(L) == 0:
         return -1
     low = 0
@@ -76,7 +84,16 @@ def binarySearchString(L, x):
 
 
 class Log:
+    """A class representing a specific Mentor Log (one row on spreadsheet)"""
     def __init__(self, email, mentor_name, time, mentee_name):
+        """
+        Initializes instance of Log class
+        Args:
+            email (str): email indicated in the log
+            mentor_name (str): mentor name indicated in log
+            time (str): time logged HH:MM:SS
+            mentee_name (str): mentee name indicated in log
+        """
         self.email = email
         self.mentor_name = mentor_name
         self.time = time
@@ -84,6 +101,7 @@ class Log:
 
 
 class Mentor:
+    """A class representing a specific Mentor that has logged their hours (multiple Logs can relate to one Mentor)"""
     def __init__(self, mentor_name, email, time, mentee_name):
         """
         Initializes instance of Mentor class
@@ -114,7 +132,13 @@ class Mentor:
         self._num_logs += 1
 
 def processName(name):
-    """Formats name to make it easy to compare"""
+    """
+    Formats name to make it easy to compare
+    Args:
+        name (str): either mentor or mentee name to be formatted
+    Returns:
+        (str): the string all lowercase and no whitespace
+    """
     return name.lower().replace(" ","")
 
 def duplicateChecker(all_mentors, log):
@@ -128,7 +152,7 @@ def duplicateChecker(all_mentors, log):
         log (Log object): the current log being processed
     Returns:
         (str) A string representing the type of match that is found
-        (Mentor obj): the matching pre-existing mentor object
+        mentor_obj (Mentor object): the matching pre-existing mentor object
     """
     if len(all_mentors) == 0:
         return False, None

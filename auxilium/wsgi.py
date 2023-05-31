@@ -1,4 +1,7 @@
 """
+ICS4U
+Kenneth Chen
+June 2023
 For local development "python manage.py runserver"
 """
 import os

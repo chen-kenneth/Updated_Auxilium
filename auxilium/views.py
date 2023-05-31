@@ -361,12 +361,12 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
             for mentee in mentees_list:
                 setattr(mentee, "possible_mentors", mentee.sortPossibleMentors(mentee.possible_mentors))
 
-            pairing_list = pair_mentors_and_mentees(mentors_list, mentees_list)
-
-            # Output final pairing list
-            for i in pairing_list:
-                print(i[2], i[0].name, i[1].name)
-            print(len(pairing_list))
+            paired_list = pair_mentors_and_mentees(mentors_list, mentees_list)
+            
+            # Create final pairing list
+            pairing_list = []
+            for i in paired_list:
+                pairing_list.append([i[2], i[0].name, i[1].name])
 
             # Outputs all unpaired mentees --> adminstator should go to spreadsheet and manually highlight unpaired mentees
             print("Unpaired Mentees:")

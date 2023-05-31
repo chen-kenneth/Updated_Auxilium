@@ -1,3 +1,11 @@
+"""
+forms
+ICS4U
+Kenneth Chen
+June 2023
+Description: Sets up user signup form, login form, and contact form
+"""
+
 import requests
 from django import forms
 from django.conf import settings
