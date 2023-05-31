@@ -32,9 +32,9 @@ from .utils import SendEmail
 
 # Remove SSL verification certificate for HTTPS connections
 """INCLUDE ONLY WHEN TESTING LOCAL DEVELOPMENT; REMOVE IN PRODUCTION CODE"""
-# if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
-#         getattr(ssl, '_create_unverified_context', None)):
-#     ssl._create_default_https_context = ssl._create_unverified_context
+if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
+        getattr(ssl, '_create_unverified_context', None)):
+    ssl._create_default_https_context = ssl._create_unverified_context
 
 class HomePage(generic.TemplateView):
     template_name = 'home.html'
@@ -131,6 +131,19 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
 
             class Mentor:
                 def __init__(self, name, email, school, grade, subj1, subj2, num_mentees):
+                    """
+                    Initializes the Mentor Class
+                    Args:
+                        name (str): Mentor's name
+                        email (str): Mentor's email
+                        school (str): Mentor's school (not used)
+                        grade (int): Mentor's grade
+                        subj1 (str): Mentor's most preferred subject to teach
+                        subj2 (str): Mentor's second most preferred subject to teach
+                        num_mentee (int): The number of mentees each Mentor wants (only one right now)
+                        possible_mentees (str --> list): a list of all possible mentees for the Mentor
+                        paired_mentee (str --> Mentee object): the Mentor's assigned mentee
+                    """
                     self.name = name
                     self.email = email
                     self.school = school
@@ -146,6 +159,13 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                 #     return "Mentor" + self.name + self.grade + self.subj1 + self.subj2
 
                 def subjChecker(self, mentee):
+                    """
+                    Checks if the Mentor object and Mentee object have at least one common preferred subject.
+                    Args:
+                        mentee (Mentee object): Mentee object whose subject is being checked
+                    Returns:
+                        (bool): a boolean representing whether or not Mentor and Mentee have a common preferred subject
+                    """
                     # Temporarily keep structure so can easily change method to give point values in future to optimize
                     if self.subj1 == mentee.subj1:
                         return True
@@ -155,8 +175,17 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                         return True
                     elif self.subj2 == self.subj2:
                         return True
+                    else:
+                        return False
 
                 def findPairingSubj(self, mentee):
+                    """
+                    Finds the most suitable matching subject for a Mentor/Mentee pair.
+                    Args:
+                        mentee (Mentee object): the mentee object that is being paired
+                    Returns:
+                        (str): a string representing the subject that will be associated with the pair
+                    """
                     if self.subj1 == mentee.subj1:
                         return self.subj1
                     elif self.subj1 == mentee.subj2:
@@ -224,6 +253,8 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                         return True
                     elif mentor.subj2 == self.subj2:
                         return True
+                    else:
+                        return False
 
                 def findPairingSubj(self, mentor):
                     if mentor.subj1 == self.subj1:
@@ -272,6 +303,15 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                     return sorted(possible_mentors, key=lambda x: len(x[0].possible_mentees))
 
             def binarySearchString(L, x):
+                """
+                Function that finds index of a mentor/mentee name in the pre-existing, sorted mentor/mentee list. Used to efficiently check whether or not the given mentor/mentee is in another pair already.
+                --> Will only be applied when the number of mentors is greater than 40
+                Args:
+                    L (list): the list being searched through (either list of Mentor or Mentee objects)
+                    x (str): the target string --> Mentor/Mentee name being found
+                Returns:
+                    (int): either index of target string, or -1 if string is not found
+                """
                 if len(L) == 0:
                     return -1
                 low = 0
@@ -291,25 +331,21 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                         high = mid - 1
                 return -1
 
-            def scorePairs(mentors, mentees):
-                """
-                Args:
-                    mentors: list of mentor objects (sorted)
-                    mentees: list of mentee objects (sorted)
-                """
-
             def pair_mentors_and_mentees(mentors, mentees):
                 """
+                Pairs mentors and mentee by pairing each mentor with the mentee with the lowest number of possible mentees. Then, 
                 Args:
-                    mentors: list of mentor objects (sorted)
-                    mentees: list of mentee objects (sorted)
+                    mentors (list): list of mentor objects (sorted)
+                    mentees (lost): list of mentee objects (sorted)
+                Returns:
+                    pairs ()
                 """
                 pairs = []
                 already_paired = []
 
                 for mentor in mentors:
                     index = 0
-                    if len(mentors) < 40:
+                    if len(mentors) < 25: # If there are fewer than 30 mentors, program will not use binary search for efficiency reasons
                         while mentor.possible_mentees[index][0].paired_mentor == "":
                             setattr(mentor.possible_mentees[index][0], "paired_mentor", mentor)
                             setattr(mentor, "paired_mentee", mentor.possible_mentees[index][0])
@@ -331,7 +367,7 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                 return pairs
 
 
-            # Process data
+            # Process mentor and mentee information into objects
             mentors_list = []
             mentees_list = []
 
@@ -362,11 +398,12 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                 setattr(mentee, "possible_mentors", mentee.sortPossibleMentors(mentee.possible_mentors))
 
             paired_list = pair_mentors_and_mentees(mentors_list, mentees_list)
-            
+
             # Create final pairing list
             pairing_list = []
             for i in paired_list:
                 pairing_list.append([i[2], i[0].name, i[1].name])
+                print([i[2], i[0].name, i[1].name])
 
             # Outputs all unpaired mentees --> adminstator should go to spreadsheet and manually highlight unpaired mentees
             print("Unpaired Mentees:")
@@ -446,6 +483,14 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
 
 
             def binarySearchString(L, x):
+                """
+                Does a binary search through a list to determine index of a string. Used in program to find mentor name location in database.
+                Args:
+                    L (list): list of strings being searched through --> mentor names
+                    x (str): the target string to be found
+                Returns:
+                    (int): index of target string, -1 if not found
+                """
                 if len(L) == 0:
                     return -1
                 low = 0
@@ -466,7 +511,16 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
 
 
             class Log:
+                """A class representing a specific Mentor Log (one row on spreadsheet)"""
                 def __init__(self, email, mentor_name, time, mentee_name):
+                    """
+                    Initializes instance of Log class
+                    Args:
+                        email (str): email indicated in the log
+                        mentor_name (str): mentor name indicated in log
+                        time (str): time logged HH:MM:SS
+                        mentee_name (str): mentee name indicated in log
+                    """
                     self.email = email
                     self.mentor_name = mentor_name
                     self.time = time
@@ -474,6 +528,7 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
 
 
             class Mentor:
+                """A class representing a specific Mentor that has logged their hours (multiple Logs can relate to one Mentor)"""
                 def __init__(self, mentor_name, email, time, mentee_name):
                     """
                     Initializes instance of Mentor class
@@ -504,7 +559,13 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     self._num_logs += 1
 
             def processName(name):
-                """Formats name to make it easy to compare"""
+                """
+                Formats name to make it easy to compare
+                Args:
+                    name (str): either mentor or mentee name to be formatted
+                Returns:
+                    (str): the string all lowercase and no whitespace
+                """
                 return name.lower().replace(" ","")
 
             def duplicateChecker(all_mentors, log):
@@ -518,7 +579,7 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     log (Log object): the current log being processed
                 Returns:
                     (str) A string representing the type of match that is found
-                    (Mentor obj): the matching pre-existing mentor object
+                    mentor_obj (Mentor object): the matching pre-existing mentor object
                 """
                 if len(all_mentors) == 0:
                     return False, None
@@ -575,7 +636,7 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                 """
                 Flags mentors with extremely low number of logs (likely to be misinputs)
                 """
-                if mentor._num_logs <= 1:
+                if mentor.num_logs <= 1:
                     return "Mentor: " + mentor.mentor_name + " Mentee: " + mentor.mentee_name
 
             # Main driver code

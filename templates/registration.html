@@ -23,7 +23,7 @@ Description: Displays embedded Registration Google Form
 {% endblock navbar_left %}
 
 
-<!-- Benefits of the Django application -->
+{% comment %} 3 ways to embed your google forms, https://formfacade.com/website/embed-google-form.html (accessed May 31, 2023).  {% endcomment %}
 {% block content %}
     <div class="container text-center" style="margin-top: 80px;">
         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe_V-QHN1ljoJBfwQ-9k8VKMWJi5kXqwmqtIoH2Si3iHkabLQ/viewform?embedded=true" width="800" height="1500" frameborder="0" marginheight="0" marginwidth="0">Loading...</iframe>

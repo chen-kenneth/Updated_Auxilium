@@ -95,11 +95,26 @@ Also flags likely typos in the console output.
                 ['Mentors', {{members}}[0]],
                 ['Mentees', {{members}}[1]],
             ]);
-
             var options = {
                 title: 'Mentors and Mentees',
                 legend: { position: 'none' },
-            }
+                scales: {
+                    xAxes: [{
+                        ticks: {
+                            beginAtZero: true,
+                            stepSize: 1,
+                        }
+                    }],
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true,
+                            stepSize: 1,
+                        }
+                    }]
+                }
+            };
+            
+            
             var chart = new google.visualization.BarChart(document.getElementById('members_chart'));
             chart.draw(data, options);
         }

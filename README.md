@@ -12,14 +12,17 @@ Auxilium is a student-led non-profit organization that seeks to promote educatio
 Please see requirements.txt for the required packages and commands to install them.
 
 ## Future Improvements
-- Improving Google Charts scales in Report
+- Improving Google Charts scales in statistics
+- Make it so individual logged-in users can see their own pairing and volunteer hours (for mentors only)
 
 ## Support
 Please contact contact@theauxilium.com if bugs or errors are encountered.
 Please contact kennethchen2018@gmail.com for any personal inquiries or suggestions about the website.
 
 ## Sources
-- 
+    
+
+[3] “Django,” Django Project, https://docs.djangoproject.com/en/4.1/intro/tutorial01/ (accessed May 31, 2023). 
 
 # Highlight File List (key files to look over)
 auxilium/forms.py

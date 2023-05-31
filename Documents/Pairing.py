@@ -33,6 +33,19 @@ for index, row in df.iterrows():
 
 class Mentor:
     def __init__(self, name, email, school, grade, subj1, subj2, num_mentees):
+        """
+        Initializes the Mentor Class
+        Args:
+            name (str): Mentor's name
+            email (str): Mentor's email
+            school (str): Mentor's school (not used)
+            grade (int): Mentor's grade
+            subj1 (str): Mentor's most preferred subject to teach
+            subj2 (str): Mentor's second most preferred subject to teach
+            num_mentee (int): The number of mentees each Mentor wants (only one right now)
+            possible_mentees (str --> list): a list of all possible mentees for the Mentor
+            paired_mentee (str --> Mentee object): the Mentor's assigned mentee
+        """
         self.name = name
         self.email = email
         self.school = school
@@ -48,6 +61,13 @@ class Mentor:
     #     return "Mentor" + self.name + self.grade + self.subj1 + self.subj2
 
     def subjChecker(self, mentee):
+        """
+        Checks if the Mentor object and Mentee object have at least one common preferred subject.
+        Args:
+            mentee (Mentee object): Mentee object whose subject is being checked
+        Returns:
+            (bool): a boolean representing whether or not Mentor and Mentee have a common preferred subject
+        """
         # Temporarily keep structure so can easily change method to give point values in future to optimize
         if self.subj1 == mentee.subj1:
             return True
@@ -57,8 +77,17 @@ class Mentor:
             return True
         elif self.subj2 == self.subj2:
             return True
+        else:
+            return False
 
     def findPairingSubj(self, mentee):
+        """
+        Finds the most suitable matching subject for a Mentor/Mentee pair.
+        Args:
+            mentee (Mentee object): the mentee object that is being paired
+        Returns:
+            (str): a string representing the subject that will be associated with the pair
+        """
         if self.subj1 == mentee.subj1:
             return self.subj1
         elif self.subj1 == mentee.subj2:
@@ -126,6 +155,8 @@ class Mentee:
             return True
         elif mentor.subj2 == self.subj2:
             return True
+        else:
+            return False
 
     def findPairingSubj(self, mentor):
         if mentor.subj1 == self.subj1:
@@ -174,6 +205,15 @@ class Mentee:
         return sorted(possible_mentors, key=lambda x: len(x[0].possible_mentees))
 
 def binarySearchString(L, x):
+    """
+    Function that finds index of a mentor/mentee name in the pre-existing, sorted mentor/mentee list. Used to efficiently check whether or not the given mentor/mentee is in another pair already.
+    --> Will only be applied when the number of mentors is greater than 40
+    Args:
+        L (list): the list being searched through (either list of Mentor or Mentee objects)
+        x (str): the target string --> Mentor/Mentee name being found
+    Returns:
+        (int): either index of target string, or -1 if string is not found
+    """
     if len(L) == 0:
         return -1
     low = 0
@@ -193,25 +233,21 @@ def binarySearchString(L, x):
             high = mid - 1
     return -1
 
-def scorePairs(mentors, mentees):
-    """
-    Args:
-        mentors: list of mentor objects (sorted)
-        mentees: list of mentee objects (sorted)
-    """
-
 def pair_mentors_and_mentees(mentors, mentees):
     """
+    Pairs mentors and mentee by pairing each mentor with the mentee with the lowest number of possible mentees. Then, 
     Args:
-        mentors: list of mentor objects (sorted)
-        mentees: list of mentee objects (sorted)
+        mentors (list): list of mentor objects (sorted)
+        mentees (lost): list of mentee objects (sorted)
+    Returns:
+        pairs ()
     """
     pairs = []
     already_paired = []
 
     for mentor in mentors:
         index = 0
-        if len(mentors) < 40:
+        if len(mentors) < 25: # If there are fewer than 30 mentors, program will not use binary search for efficiency reasons
             while mentor.possible_mentees[index][0].paired_mentor == "":
                 setattr(mentor.possible_mentees[index][0], "paired_mentor", mentor)
                 setattr(mentor, "paired_mentee", mentor.possible_mentees[index][0])
@@ -233,7 +269,7 @@ def pair_mentors_and_mentees(mentors, mentees):
     return pairs
 
 
-# Process data
+# Process mentor and mentee information into objects
 mentors_list = []
 mentees_list = []
 
@@ -262,8 +298,6 @@ for mentor in mentors_list:
 # Likewise vice versa
 for mentee in mentees_list:
     setattr(mentee, "possible_mentors", mentee.sortPossibleMentors(mentee.possible_mentors))
-
-pairing_list = pair_mentors_and_mentees(mentors_list, mentees_list)
 
 paired_list = pair_mentors_and_mentees(mentors_list, mentees_list)
 
