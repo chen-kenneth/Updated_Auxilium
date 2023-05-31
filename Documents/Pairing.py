@@ -271,6 +271,7 @@ paired_list = pair_mentors_and_mentees(mentors_list, mentees_list)
 pairing_list = []
 for i in paired_list:
     pairing_list.append([i[2], i[0].name, i[1].name])
+    print([i[2], i[0].name, i[1].name])
 
 # Outputs all unpaired mentees --> adminstator should go to spreadsheet and manually highlight unpaired mentees
 print("Unpaired Mentees:")
