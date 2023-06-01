@@ -1,3 +1,11 @@
+"""
+profiles/views
+ICS4U
+Kenneth Chen
+June 2023
+Description: Defines URL patterns for profiles application
+"""
+
 from django.urls import path, re_path
 from . import views
 

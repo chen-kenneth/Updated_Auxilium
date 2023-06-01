@@ -2,7 +2,8 @@
 ICS4U
 Kenneth Chen
 June 2023
-For local development "python manage.py runserver"
+Sets up local development environment --> for local development "python manage.py runserver"
+Update: Now no longer needed, as launch.json file is updated
 """
 import os
 

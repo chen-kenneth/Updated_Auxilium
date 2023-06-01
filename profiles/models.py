@@ -4,6 +4,14 @@ Includes:
 - Ability to upload and display profile pictures
 """
 
+"""
+profiles/views
+ICS4U
+Kenneth Chen
+June 2023
+Description: Sets up views and handlers for profile pages. Handles HTTP requests and generates responses, also rendering HTML templates.
+"""
+
 import os, uuid
 from io import BytesIO
 from django.db import models
@@ -26,14 +34,17 @@ class UploadStorage(FileSystemStorage):
         super(UploadStorage, self).__init__(location=settings.MEDIA_ROOT, base_url='/media/')
 
 def upload_to(instance, filename):      # Convert to (private) path, not full private yet
+    """Function to define the upload path for profile pictures"""
     profile_img = 'users/{}/profile_pics/{}'.format(instance.user.profile.slug, filename)
     profile_img_path = os.path.join(settings.MEDIA_ROOT, profile_img)
+    # If duplicate path found, remove one of the paths
     if os.path.exists(profile_img_path):
         os.remove(profile_img_path)
     return profile_img
 
 
 class BaseProfile(models.Model):
+    """Base profile model class representing user profiles"""
     user = models.OneToOneField(User, primary_key=True, on_delete=models.CASCADE)
     slug = models.UUIDField(default=uuid.uuid4, blank=True, editable=False)
     # Add more user profile fields here with default values,
@@ -57,6 +68,7 @@ class BaseProfile(models.Model):
         abstract = True
 
     def save(self, *args, **kwargs):
+        """Override save method to perform image resizing and optimization"""
         if self.picture:
             image = Image.open(BytesIO(self.picture.read()))
             image.thumbnail((140,140))
@@ -68,5 +80,7 @@ class BaseProfile(models.Model):
 
 
 class Profile(BaseProfile):
+    """Profile model subclass extending BaseProfile model"""
     def __str__(self):
+        """Operator Overloading - string representation of profile"""
         return "{}'s profile". format(self.user)

@@ -1,3 +1,11 @@
+"""
+profiles/views
+ICS4U
+Kenneth Chen
+June 2023
+Description: Sets up views and handlers for profile pages. Handles HTTP requests and generates responses, also rendering HTML templates.
+"""
+
 import os, sys, shutil
 from datetime import datetime
 from django.conf import settings
@@ -14,16 +22,34 @@ from . import forms
 from . import models
 
 class ShowProfile(LoginRequiredMixin, generic.TemplateView): 
+    """
+    Class-based view to show profile of logged-in user
+    Inherits:
+        LogingMixin: Makes sure user is logged in
+        generic.TemplateView: Renders template
+    Attr:
+        template_name (str): a string representing the name of template being loaded
+        http_method_names (list): a list with possible HTTP requests for template
+    """
     template_name = 'profiles/show_profile.html'
     http_method_names = ['get']
 
     def get(self, request, *args, **kwargs):
+        """
+        Handle GET requests and renders profile template
+        Args:
+            request(HttpRequest): The HTTP request object
+            *args
+            **kwargs (dict): dictioonary of user profiles
+        Returns:
+            (HttpResponse)
+        """
         try:
-            slug = kwargs.get('slug') #slug refers to short label or identifier
-            if slug:
+            slug = kwargs.get('slug') # slug refers to short label or identifier
+            if slug: # If slug exists, retrieve corresponding Profile object
                 profile = get_object_or_404(models.Profile, slug=slug)
                 user = profile.user
-            else:
+            else: # If no slug exists, current user's profile is being requested
                 user = request.user
 
             if user == request.user:
@@ -31,16 +57,25 @@ class ShowProfile(LoginRequiredMixin, generic.TemplateView):
 
             kwargs['show_user'] = user
             return super(ShowProfile, self).get(request, *args, **kwargs)
-        except:
+        except: # Redirect to homepage if error occurs
             messages.error(request, f'Show profile error - {sys.exc_info()}')
             return redirect('home')
 
 
-class EditProfile(LoginRequiredMixin, generic.TemplateView): #Allows logged-in users to edit their profile
-    template_name = 'profiles/edit_profile.html'
+class EditProfile(LoginRequiredMixin, generic.TemplateView): # Allows logged-in users to edit their profile
+    """
+    Class-based view to show profile of logged-in user
+    Inherits:
+        LogingMixin: Makes sure user is logged in
+        generic.TemplateView: Renders template
+    Attr:
+        template_name (str): a string representing the name of template being loaded
+        http_method_names (list): a list with possible HTTP requests for template
+    """
+    template_name = 'profiles/edit_profile.html' 
     http_method_names = ['get', 'post']
 
-    def get(self, request, *args, **kwargs):
+    def get(self, request, *args, **kwargs): #Handles GET HTTP request
         try:
             user = request.user
             if 'user_form' not in kwargs:
@@ -49,7 +84,7 @@ class EditProfile(LoginRequiredMixin, generic.TemplateView): #Allows logged-in u
                 kwargs['profile_form'] = forms.ProfileForm(instance=user.profile)
             
             return super(EditProfile, self).get(request, *args, **kwargs)
-        except:
+        except: # Redirect to homepage if error occurs
             messages.error(request, f'Show edit profile error - {sys.exc_info()}')
             return redirect('home')
 
