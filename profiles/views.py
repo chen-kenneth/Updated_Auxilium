@@ -25,7 +25,7 @@ class ShowProfile(LoginRequiredMixin, generic.TemplateView):
     """
     Class-based view to show profile of logged-in user
     Inherits:
-        LogingMixin: Makes sure user is logged in
+        LoginRequiredMixin: Makes sure user is logged in
         generic.TemplateView: Renders template
     Attr:
         template_name (str): a string representing the name of template being loaded
@@ -66,7 +66,7 @@ class EditProfile(LoginRequiredMixin, generic.TemplateView): # Allows logged-in 
     """
     Class-based view to show profile of logged-in user
     Inherits:
-        LogingMixin: Makes sure user is logged in
+        LoginRequiredMixin: Makes sure user is logged in
         generic.TemplateView: Renders template
     Attr:
         template_name (str): a string representing the name of template being loaded

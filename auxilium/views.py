@@ -99,6 +99,15 @@ class AboutPage(generic.TemplateView):
 
 # class PairingPage(generic.TemplateView):
 class PairingPage(LoginRequiredMixin, generic.TemplateView):
+    """
+    Class-based view to show profile of logged-in user
+    Inherits:
+        LoginRequiredMixin: Makes sure user is logged in
+        generic.TemplateView: Renders template
+    Attr:
+        template_name (str): a string representing the name of template being loaded
+        http_method_names (list): a list with possible HTTP requests for template
+    """    
     template_name = 'pairing.html'
     http_method_names = ['get']
 
