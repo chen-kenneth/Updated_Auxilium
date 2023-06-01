@@ -421,7 +421,7 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
         except:
             print("ERROR HERE")
             messages.error(
-                request, f'Show edit profile error - {sys.exc_info()}')
+                request, f'Pairing page error - {sys.exc_info()}')
             return redirect('pairing')
 
 
@@ -636,7 +636,7 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                 """
                 Flags mentors with extremely low number of logs (likely to be misinputs)
                 """
-                if mentor.num_logs <= 1:
+                if mentor._num_logs <= 1:
                     return "Mentor: " + mentor.mentor_name + " Mentee: " + mentor.mentee_name
 
             # Main driver code

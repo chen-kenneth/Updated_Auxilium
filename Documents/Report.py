@@ -209,7 +209,7 @@ def flagLikelyErrors(mentor):
     """
     Flags mentors with extremely low number of logs (likely to be misinputs)
     """
-    if mentor.num_logs <= 1:
+    if mentor._num_logs <= 1:
         return "Mentor: " + mentor.mentor_name + " Mentee: " + mentor.mentee_name
 
 # Main driver code
