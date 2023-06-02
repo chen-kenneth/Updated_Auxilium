@@ -1,5 +1,5 @@
 """
-profiles/views
+profiles/urls
 ICS4U
 Kenneth Chen
 June 2023

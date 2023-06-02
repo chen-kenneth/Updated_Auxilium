@@ -1,5 +1,10 @@
 """
+signals
+ICS4U
+Kenneth Chen
+June 2023
 Page to store signals, which alert the user to something
+Source: “Signals,” Django Project, https://docs.djangoproject.com/en/4.1/topics/signals/ (accessed Jun. 2, 2023). 
 """
 
 from django.contrib.auth.models import User

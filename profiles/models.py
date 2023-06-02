@@ -1,15 +1,9 @@
 """
-Sets up basic infrastructure and functionality for user profiles.
-Includes:
-- Ability to upload and display profile pictures
-"""
-
-"""
 profiles/views
 ICS4U
 Kenneth Chen
 June 2023
-Description: Sets up views and handlers for profile pages. Handles HTTP requests and generates responses, also rendering HTML templates.
+Description: Sets up basic infrastructure and functionality for user profiles, including ability to upload and store profile pictures.
 """
 
 import os, uuid
