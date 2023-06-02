@@ -117,6 +117,14 @@ class Mentor:
         self.mentee_name = mentee_name
         self._num_logs = 0  # Also track the number of logs a mentor has to check for errors
 
+    def __str__(self):
+        """
+        Magic method for printing out Mentor object
+        Returns:
+            (str): a string that clearly indicates mentor name, mentee name, and email
+        """
+        return ("Mentor: " + self.mentor_name + " Mentee: " + self.mentee_name + " Email: " + self.email)
+    
     def updateTime(self, log):
         """
         Updates the time attribute of a Mentor instance
@@ -208,9 +216,12 @@ def roundToNearest(hours, minutes):
 def flagLikelyErrors(mentor):
     """
     Flags mentors with extremely low number of logs (likely to be misinputs)
+    Args:
+        mentor (instance of Mentor): the mentor that is being looked over
+    Returns:
+        (bool): a boolean indicating whether or not the mentor is likely to be incorrect information
     """
-    if mentor._num_logs <= 1:
-        return "Mentor: " + mentor.mentor_name + " Mentee: " + mentor.mentee_name
+    return mentor._num_logs <= 1
 
 # Main driver code
 existing_mentors = []
@@ -236,11 +247,13 @@ for entry in raw_logs:
         existing_mentors.append(Mentor(mentor_name, email, time, mentee_name))
 
 # Loops through each mentor to flag whether or not they are likely to be a misinput or typo
+flagged_mentors = []
 print("Flagged mentors:")
 for mentor in existing_mentors: 
     hour_logs.append([mentor.mentor_name, mentor.time])
-    print(flagLikelyErrors(mentor))
-#Prepare to export information to report.html where data will be charted
+    if flagLikelyErrors(mentor):
+        flagged_mentors.append(mentor)
+        print(mentor) # Object overloading here
 
 # for entry in raw_logs:
 #     email, mentor_name, time, mentee_name = entry[0], entry[1], entry[2], entry[3]

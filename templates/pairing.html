@@ -54,6 +54,7 @@ Description: Pairing page, displays pairing table
                         <th scope="col">Mentor</th>
                         <th scope="col">Mentee</th>
                       </tr>
+                    <!--Pairing Table Outut-->  
                     </thead>
                     <tbody>
                         {% for pair in pairing_list %}
@@ -69,6 +70,15 @@ Description: Pairing page, displays pairing table
             </div>
         </div>
     </div>
+    <!--Output the names of all unpaired mentors and mentees-->
+    <h5>Unpaired Mentors</h5>
+    {% for mentor in unpaired_mentors %}
+        {{mentor|add:", "}}
+    {% endfor %}
+    <h5>Unpaired Mentees</h5>
+    {% for mentee in unpaired_mentees %}
+        {{mentee|add:", "}}
+    {% endfor %}
 {% endblock content %}
 
 {% block scripts %}

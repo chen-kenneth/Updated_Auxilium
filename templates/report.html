@@ -78,7 +78,17 @@ Also flags likely typos in the console output.
                 </div>
             </div>
         </div>
+        <div class="row">
+            <div class="col-12">
+                <h4 class="text-center mt-5">Mentors to Look Over</h4>
+                <div class="mt-3 mb-5" >
+                {% for mentor in flagged_mentors %}
+                    <h6>{{mentor}}</h6>
+                {% endfor %}
+            </div>
+        </div>
     </div>
+
 {% endblock content %}
 
 <!-- Javascript code for rendering charts using Google Library-->

@@ -347,7 +347,7 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
                     mentors (list): list of mentor objects (sorted)
                     mentees (lost): list of mentee objects (sorted)
                 Returns:
-                    pairs ()
+                    pairs (2D list): 2D list of all pairs --> 1D list in form [mentor name, mentee name, subject]
                 """
                 pairs = []
                 already_paired = []
@@ -412,23 +412,27 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
             pairing_list = []
             for i in paired_list:
                 pairing_list.append([i[2], i[0].name, i[1].name])
-                print([i[2], i[0].name, i[1].name])
 
-            # Outputs all unpaired mentees --> adminstator should go to spreadsheet and manually highlight unpaired mentees
+            # Finds unpaired mentees --> adminstator should go to spreadsheet and manually highlight unpaired mentees
+            unpaired_mentees = []
             print("Unpaired Mentees:")
             for mentee in mentees_list:
                 if mentee.paired_mentor == "":
-                    print(mentee.name)
+                    unpaired_mentees.append(mentee.name)
 
-            # Outputs all unpaired mentors --> adminstator should go to spreadsheet and manually highlight unpaired mentors
+            # Finds unpaired mentors --> adminstator should go to spreadsheet and manually highlight unpaired mentors
+            unpaired_mentors = []
             print("Unpaired Mentors")
             for mentor in mentors_list:
                 if mentor.paired_mentee == "":
-                    print(mentor.name)
+                    unpaired_mentors.append(mentor.name)
+
+            #UPDATE TO DISPLAY UNPAIRED MENTORS AND UNPAIRED MENTEES AT THE BOTTOM OF THE PAGE
             kwargs['pairing_list'] = pairing_list
+            kwargs['unpaired_mentors'] = unpaired_mentors
+            kwargs['unpaired_mentees'] = unpaired_mentees
             return super(PairingPage, self).get(request, *args, **kwargs)
         except:
-            print("ERROR HERE")
             messages.error(
                 request, f'Pairing page error - {sys.exc_info()}')
             return redirect('pairing')
@@ -553,6 +557,14 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     self.mentee_name = mentee_name
                     self._num_logs = 0  # Also track the number of logs a mentor has to check for errors
 
+                def __str__(self):
+                    """
+                    Magic method for printing out Mentor object
+                    Returns:
+                        (str): a string that clearly indicates mentor name, mentee name, and email
+                    """
+                    return ("Mentor: " + self.mentor_name + " Mentee: " + self.mentee_name + " Email: " + self.email)
+                
                 def updateTime(self, log):
                     """
                     Updates the time attribute of a Mentor instance
@@ -644,9 +656,12 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
             def flagLikelyErrors(mentor):
                 """
                 Flags mentors with extremely low number of logs (likely to be misinputs)
+                Args:
+                    mentor (instance of Mentor): the mentor that is being looked over
+                Returns:
+                    (bool): a boolean indicating whether or not the mentor is likely to be incorrect information
                 """
-                if mentor._num_logs <= 1:
-                    return "Mentor: " + mentor.mentor_name + " Mentee: " + mentor.mentee_name
+                return mentor._num_logs <= 1
 
             # Main driver code
             existing_mentors = []
@@ -672,18 +687,22 @@ class ReportPage(LoginRequiredMixin, generic.TemplateView):
                     existing_mentors.append(Mentor(mentor_name, email, time, mentee_name))
 
             # Loops through each mentor to flag whether or not they are likely to be a misinput or typo
+            flagged_mentors = []
             print("Flagged mentors:")
             for mentor in existing_mentors: 
                 hour_logs.append([mentor.mentor_name, mentor.time])
-                print(flagLikelyErrors(mentor))
+                if flagLikelyErrors(mentor):
+                    flagged_mentors.append("Mentor: "+ mentor.mentor_name+ ", Mentee: "+ mentor.mentee_name)
+                    print(mentor) # Object overloading here
             #Prepare to export information to report.html where data will be charted
             kwargs['members'] = members
             kwargs['mentor_grades'] = mentor_grades
             kwargs['mentee_grades'] = mentee_grades
             kwargs['hour_logs'] = hour_logs
+            kwargs['flagged_mentors'] = flagged_mentors
 
             return super(ReportPage, self).get(request, *args, **kwargs)
         except:
             messages.error(
-                request, f'Show edit profile error - {sys.exc_info()}')
+                request, f'Report page error - {sys.exc_info()}')
             return redirect('pairing')
