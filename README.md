@@ -1,13 +1,12 @@
 # Auxilium
 
-Auxilium is a student-led non-profit organization that seeks to promote education, and the TwoTogether project will be Auxilium's new main web application.
+Auxilium is a student-led non-profit organization that seeks to promote education, and the TwoTogether project will be Auxilium's new main website.
 
 ## Features
 - A login system (including admin page)
 - Ability to add a bio and a profile picture
 - Automated and efficient mentor-mentee pairing process
 - Automated and efficient mentor volunteer hour logging
-- Ability to generate statistics report with demographics of registrants
 
 ## Installation
 Please see requirements.txt for the required packages and commands to install them.
@@ -15,13 +14,13 @@ Please see requirements.txt for the required packages and commands to install th
 ## Future Improvements
 - Make it so individual logged-in users can see their own pairing and volunteer hours (for mentors only)
 - Improving Google Charts scales in statistics --> integer values and starting from zero
+- Adding an automated email system to notify users (ie: notifying mentors who have not filled met their logging quota)
 
 ## Support
 Please contact contact@theauxilium.com if bugs or errors are encountered.
-Please contact kennethchen2018@gmail.com for any personal inquiries or suggestions regarding the website.
+Please contact kennethchen2018@gmail.com for any personal inquiries or suggestions about the website.
 
 ## Sources
-
 [1] NaveenAroraNaveenArora, “For Loop - Django Template tags,” GeeksforGeeks, https://www.geeksforgeeks.org/for-loop-django-template-tags/ (accessed Jun. 2, 2023). 
 [2] “Django Model - javatpoint,” www.javatpoint.com, https://www.javatpoint.com/django-model (accessed Jun. 2, 2023). 
 [3] “Django MVT - javatpoint,” www.javatpoint.com, https://www.javatpoint.com/django-mvt (accessed Jun. 2, 2023). 
