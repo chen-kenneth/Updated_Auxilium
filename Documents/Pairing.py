@@ -3,7 +3,7 @@ Documents/Pairing
 ICS4U
 Kenneth Chen
 June 
-Code file to test Pairing algorithm
+Code file to test and debug Pairing algorithm
 """
 
 import os

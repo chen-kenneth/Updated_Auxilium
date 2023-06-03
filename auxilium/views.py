@@ -36,30 +36,29 @@ if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
         getattr(ssl, '_create_unverified_context', None)):
     ssl._create_default_https_context = ssl._create_unverified_context
 
-
 class HomePage(generic.TemplateView):
-    """Renders Home HTML page"""
-    template_name = 'home.html'
+    """View for Home Page"""
+    template_name = 'home.html' # Renders Home HTML template
 
 
 class ProgramsPage(generic.TemplateView):
-    """Renders Programs HTML page"""
-    template_name = 'programs.html'
+    """View for Programs Page"""
+    template_name = 'programs.html' # Renders Programs HTML template
 
 
 class ResourcesPage(generic.TemplateView):
-    """Renders Resources HTML page"""
-    template_name = 'resources.html'
+    """View for Resources Page"""
+    template_name = 'resources.html' # Renders Resources HTML template
 
 
 class RegistrationPage(generic.TemplateView):
-    """Renders Registration HTML page"""
-    template_name = 'registration.html'
+    """View for Registration Page"""
+    template_name = 'registration.html' # Renders Registration HTML template
 
 
 class LogHoursPage(generic.TemplateView):
-    """Renders Log Hours HTML page"""
-    template_name = 'log_hours.html'
+    """View for Log Hours Page"""
+    template_name = 'log_hours.html' # Renders Log Hours HTML template
 
 
 class AboutPage(generic.TemplateView):
@@ -67,14 +66,32 @@ class AboutPage(generic.TemplateView):
     http_method_names = ['get', 'post'] #Handles both GET and POST requests
 
     def get(self, request, *args, **kwargs):
+        """
+        Handles GET requests for the about page. Retrieves an instance of the ContactForm and renders the about page template.
+        Args:
+            request: The HTTP request object.
+            *args
+            **kwargs
+        Returns:
+            HttpResponse: The HTTP response object.
+        """
         try:
-            kwargs['contact_form'] = forms.ContactForm()
+            kwargs['contact_form'] = forms.ContactForm() #NOTE: Contact form not yet rendered in HTML template
             return super(AboutPage, self).get(request, *args, **kwargs)
         except:
             messages.error(request, f'Show about error - {sys.exc_info()}')
             return redirect('home')
 
     def post(self, request, *args, **kwargs):
+        """
+        Handles POST requests for the about page. Processes the submitted ContactForm, validates the reCAPTCHA response, sends an email if validation is successful, and displays appropriate messages.
+        Args:
+            request: The HTTP request object.
+            *args
+            **kwargs
+        Returns:
+            HttpResponseRedirect: The HTTP response redirecting to '/about'.
+        """
         try:
             contact_form = forms.ContactForm(request.POST)
             if contact_form.is_valid():

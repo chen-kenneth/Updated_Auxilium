@@ -1,3 +1,11 @@
+"""
+Documents/Report
+ICS4U
+Kenneth Chen
+June 
+Code file to test and debug Report algorithm
+"""
+
 import os
 import ssl
 import pandas as pd
