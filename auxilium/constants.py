@@ -1,3 +1,12 @@
+"""
+constants
+ICS4U
+Kenneth Chen
+June 2023
+
+Description: Defines constants for website (provinces as of right now)
+"""
+
 from django.utils.translation import gettext_lazy as _
 
 PROVINCE = (

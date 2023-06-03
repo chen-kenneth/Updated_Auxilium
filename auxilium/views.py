@@ -36,23 +36,29 @@ if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
         getattr(ssl, '_create_unverified_context', None)):
     ssl._create_default_https_context = ssl._create_unverified_context
 
+
 class HomePage(generic.TemplateView):
+    """Renders Home HTML page"""
     template_name = 'home.html'
 
 
 class ProgramsPage(generic.TemplateView):
+    """Renders Programs HTML page"""
     template_name = 'programs.html'
 
 
 class ResourcesPage(generic.TemplateView):
+    """Renders Resources HTML page"""
     template_name = 'resources.html'
 
 
 class RegistrationPage(generic.TemplateView):
+    """Renders Registration HTML page"""
     template_name = 'registration.html'
 
 
 class LogHoursPage(generic.TemplateView):
+    """Renders Log Hours HTML page"""
     template_name = 'log_hours.html'
 
 

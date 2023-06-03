@@ -1,12 +1,20 @@
 """
+asgi
+ICS4U
+Kenneth Chen
+June 2023
+
+Description:
+
 ASGI config for deployment and production.
 
 It exposes the ASGI callable as a module-level variable named ``application``.
-For more information on this file, see
-https://docs.djangoproject.com/en/dev/howto/deployment/asgi/
+
+Source: “ASGI,” Django Project, https://docs.djangoproject.com/en/dev/howto/deployment/asgi/ (accessed Jun. 2, 2023). 
 """
 import os
 
+# Sets up asynchronous development and production environment
 if os.environ.get('DJANGO_ENVIRONMENT') == 'Development':
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'auxilium.settings.development')
 elif os.environ.get('DJANGO_ENVIRONMENT') == 'VirtualMachine':

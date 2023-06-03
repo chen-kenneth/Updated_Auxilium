@@ -4,24 +4,15 @@ ICS4U
 Kenneth Chen
 June 2023
 Description: Provides custom logging functionality
-"""
+Based on: “Logging cookbook,” Python documentation, https://docs.python.org/3/howto/logging-cookbook.html#use-of-alternative-formatting-styles (accessed Jun. 2, 2023). 
 
-# Support new str.format syntax in log messages
-#
-# Based on: “Logging cookbook,” Python documentation, https://docs.python.org/3/howto/logging-cookbook.html#use-of-alternative-formatting-styles (accessed Jun. 2, 2023). 
-#
-# It's worth noting that this implementation has problems if key words
-# used for brace substitution include level, msg, args, exc_info,
-# extra or stack_info. These are argument names used by the log method
-# of Logger. If you need to one of these names then modify process to
-# exclude these names or just remove log_kwargs from the _log call. On
-# a further note, this implementation also silently ignores misspelled
-# keywords meant for the Logger (eg. ectra).
-#
+This implementation has issues if key words used for brace substitution include level, msg, args, exc_info, extra, or stack_info
+"""
 
 import logging
 
 class NewStyleLogMessage(object):
+    """Represents a log message object with variable placeholders. Allows for flexible and customizable log messages."""
     def __init__(self, message, *args, **kwargs):
         """
         Initializes instance of NewStyleLogMessage
@@ -43,6 +34,7 @@ class NewStyleLogMessage(object):
         return self.message.format(*args, **kwargs)
 
 class StyleAdapter(logging.LoggerAdapter):
+    """Class that enhances functionality of logger by allowing inclusion of extra contextual info"""
     def __init__(self, logger, extra=None):
         """
         Initializes an instance of StyleAdapter

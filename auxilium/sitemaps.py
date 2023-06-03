@@ -3,7 +3,7 @@ sitemaps
 ICS4U
 Kenneth Chen
 June 2023
-Description: Provides custom logging functionality
+Description: Organizies and presents URLS of websites to search engines
 """
 
 from django.contrib import sitemaps

@@ -1,3 +1,11 @@
+"""
+Documents/Pairing
+ICS4U
+Kenneth Chen
+June 
+Code file to test Pairing algorithm
+"""
+
 import os
 import ssl
 import pandas as pd
