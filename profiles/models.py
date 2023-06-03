@@ -1,5 +1,5 @@
 """
-profiles/views
+profiles/models
 ICS4U
 Kenneth Chen
 June 2023
@@ -38,7 +38,10 @@ def upload_to(instance, filename):      # Convert to (private) path, not full pr
 
 
 class BaseProfile(models.Model):
-    """Base profile model class representing user profiles"""
+    """
+    Base profile model class representing user profiles
+    Attributes --> important info comes from: “Creating user profile,” PyLessons, https://pylessons.com/django-user-profile (accessed Jun. 2, 2023). 
+    """
     user = models.OneToOneField(User, primary_key=True, on_delete=models.CASCADE)
     slug = models.UUIDField(default=uuid.uuid4, blank=True, editable=False)
     # Add more user profile fields here with default values,

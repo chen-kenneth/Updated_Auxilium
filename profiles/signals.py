@@ -1,5 +1,5 @@
 """
-signals
+profiles/signals
 ICS4U
 Kenneth Chen
 June 2023
@@ -19,6 +19,14 @@ logger = logging.getLogger('project')
 
 @receiver(post_save, sender=User)
 def create_profile_handler(sender, instance, created, **kwargs):
+    """
+    Function that, upon receiving a signal, creates a profile object for newly created User instance
+    Args:
+        sender: User model that sent the signal
+        instance: newly created User instance
+        created (bool): a boolean indicating if the instance was newly created
+        **kwargs:
+    """
     if not created:
         return
     # Create the profile object, only if it is newly created
@@ -29,6 +37,14 @@ def create_profile_handler(sender, instance, created, **kwargs):
 
 @receiver(user_logged_in)
 def logged_in_handler(sender, user, request, **kwargs):
+    """
+    Function that, upon receiving a signal, creates a profile object or newly created instance of User
+    Args:
+        sender: User model that sent the signal
+        user: User object that triggered the signal
+        request: HTTP request associated with the signal
+        **kwargs
+    """
     # After user logged in update email_verified to True
     profile = models.Profile.objects.get(user_id=user.id)
     if not profile.email_verified:
