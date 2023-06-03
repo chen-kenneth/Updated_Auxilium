@@ -32,9 +32,9 @@ from .utils import SendEmail
 
 # Remove SSL verification certificate for HTTPS connections
 """INCLUDE ONLY WHEN TESTING LOCAL DEVELOPMENT; REMOVE IN PRODUCTION CODE"""
-if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
-        getattr(ssl, '_create_unverified_context', None)):
-    ssl._create_default_https_context = ssl._create_unverified_context
+# if (not os.environ.get('PYTHONHTTPSVERIFY', '') and
+#         getattr(ssl, '_create_unverified_context', None)):
+#     ssl._create_default_https_context = ssl._create_unverified_context
 
 class HomePage(generic.TemplateView):
     """View for Home Page"""

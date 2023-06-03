@@ -1,9 +1,9 @@
 """
-urls
+utils
 ICS4U
 Kenneth Chen
 June 2023
-Description: Defines URL patterns and routes incoming requests to corresponding view.
+Description: Defines Utility Functions --> so far just sending an email
 """
 
 from django.conf import settings

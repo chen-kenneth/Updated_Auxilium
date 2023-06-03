@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% load i18n %}
-{% load static %}
 
 {% comment %} 
 show_profile
 ICS4U
 Kenneth Chen 
 June 2023
-Decription: 
+Decription: Template that is rendered once user requests to see a profile.
 {% endcomment %}
+
+{% load i18n %}
+{% load static %}
 
 {% block head_title %}{{ block.super }} - {% trans "Profile" %}{% endblock head_title %}
 
