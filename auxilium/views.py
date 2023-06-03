@@ -436,21 +436,20 @@ class PairingPage(LoginRequiredMixin, generic.TemplateView):
             for i in paired_list:
                 pairing_list.append([i[2], i[0].name, i[1].name])
 
-            # Finds unpaired mentees --> adminstator should go to spreadsheet and manually highlight unpaired mentees
+            # Finds unpaired mentees --> administrator should go to spreadsheet and manually highlight unpaired mentees
             unpaired_mentees = []
             print("Unpaired Mentees:")
             for mentee in mentees_list:
                 if mentee.paired_mentor == "":
                     unpaired_mentees.append(mentee.name)
 
-            # Finds unpaired mentors --> adminstator should go to spreadsheet and manually highlight unpaired mentors
+            # Finds unpaired mentors --> administrator should go to spreadsheet and manually highlight unpaired mentors
             unpaired_mentors = []
             print("Unpaired Mentors")
             for mentor in mentors_list:
                 if mentor.paired_mentee == "":
                     unpaired_mentors.append(mentor.name)
 
-            #UPDATE TO DISPLAY UNPAIRED MENTORS AND UNPAIRED MENTEES AT THE BOTTOM OF THE PAGE
             kwargs['pairing_list'] = pairing_list
             kwargs['unpaired_mentors'] = unpaired_mentors
             kwargs['unpaired_mentees'] = unpaired_mentees
